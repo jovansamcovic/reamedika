@@ -6,6 +6,7 @@ import { useRef, useState } from "react";
 
 import { EVENTS, ROOMS } from "@/src/5-entities/album";
 import { oldSite } from "@/src/6-shared/config";
+import { openDialog } from "@/src/6-shared/lib/open-dialog";
 
 const PHOTOS = ROOMS.flatMap((room) => room.photos);
 
@@ -18,7 +19,7 @@ export function Gallery() {
 
   const open = (src: string) => {
     setCurrent(PHOTOS.findIndex((item) => item.src === src));
-    dialog.current?.showModal();
+    openDialog(dialog.current);
   };
   const step = (by: number) => setCurrent((index) => (index + by + PHOTOS.length) % PHOTOS.length);
 
@@ -77,6 +78,7 @@ export function Gallery() {
 
       <dialog
         ref={dialog}
+        tabIndex={-1}
         aria-label={t("photo")}
         onKeyDown={(event) => {
           if (event.key === "ArrowRight") step(1);
