@@ -1,0 +1,201 @@
+@import "tailwindcss";
+@import "./fonts.css";
+
+@theme {
+  --color-ink: #0c0c0c;
+  --color-ash: #5c5c5c;
+  --color-line: #e2e2e2;
+  --color-mist: #f2f2f2;
+  --color-stone: #e9e8e6;
+  --color-butter: #feefc8;
+  --color-straw: #ae9c6c;
+  --color-berry: #c4205f;
+
+  --font-sans: "Archivo", Arial, sans-serif;
+
+  --breakpoint-sm: 641px;
+  --breakpoint-md: 901px;
+  --breakpoint-lg: 1101px;
+
+  /* Visina trake sa imenima procedura; koriste je traka, crtež i skok na izbor. */
+  --spacing-bar: 54px;
+}
+
+/* Laptop sa niskim prozorom: zbijeniji razmaci, da procedura stane u jedan ekran. */
+@custom-variant short (@media (max-height: 760px) and (min-width: 901px));
+
+html {
+  scroll-behavior: smooth;
+  background: #fff;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  cursor: pointer;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-berry);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--color-butter);
+  color: var(--color-ink);
+}
+
+@layer components {
+  /* Naslovi: široki Archivo, verzal. */
+  .ui-title {
+    margin: 0;
+    font-stretch: 125%;
+    font-weight: 450;
+    text-transform: uppercase;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+
+  .ui-up {
+    text-transform: uppercase;
+    font-stretch: 108%;
+    letter-spacing: -0.005em;
+  }
+
+  .ui-link {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    font-size: 14px;
+    text-align: left;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+  }
+
+  .ui-link:hover {
+    color: var(--color-berry);
+  }
+
+  /* Bela kartica u panelu procedure. */
+  .ui-card {
+    display: flex;
+    width: 100%;
+    min-height: 66px;
+    align-items: center;
+    gap: 16px;
+    border-radius: 10px;
+    background: #fff;
+    padding: 11px 14px;
+    text-align: left;
+  }
+
+  @media (max-height: 760px) and (min-width: 901px) {
+    .ui-card {
+      min-height: 52px;
+      padding: 6px 12px;
+    }
+  }
+
+  /* Crna oznaka u uglu slike. */
+  .ui-tag {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
+    background: var(--color-ink);
+    padding: 4px 6px 5px;
+    color: #fff;
+    font-size: 14px;
+    line-height: 1;
+  }
+
+  /* Horizontalni pregled bez vidljive trake za pomeranje. */
+  .ui-scroll {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+
+/* ——— pokret ——— */
+.marquee {
+  animation: marquee 60s linear infinite;
+}
+
+.fade {
+  animation: fade 0.5s;
+}
+
+.rise {
+  animation: rise 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Crteži procedura */
+.pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 2.2s ease-in-out infinite;
+}
+
+.flow {
+  stroke-dasharray: 6 10;
+  animation: flow 2.4s linear infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.6);
+    opacity: 0.45;
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
