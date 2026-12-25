@@ -1,0 +1,94 @@
+# reamedika.rs
+
+Sajt Poliklinike Rea Medika: procedure, cene, lekari i ordinacije.
+
+- **Next.js 16** (App Router, `proxy.ts` umesto `middleware.ts`)
+- **React 19**, **TypeScript**
+- **next-intl 4**: svi tekstovi su u `messages/sr.json`; za sada samo srpski, latinica
+- **Tailwind CSS 4**: boje i font su tema u `app/(site)/globals.css`
+- **Font**: Archivo Variable, hostovan lokalno u `public/fonts` (OFL, bez zahteva ka Google-u)
+- **Payload CMS 3**: procedure, cenovnik, lekari i ordinacije menjaju se na `/admin`, u istoj Next aplikaciji. Baza je Postgres (Neon), fotografije su na Vercel Blob-u.
+
+## Pokretanje
+
+Bez baze, za prvi pogled (početni sadržaj iz koda, bez admina):
+
+```bash
+npm install
+npm run dev              # http://localhost:3000
+```
+
+Sa bazom i adminom:
+
+```bash
+cp .env.example .env     # upisati DATABASE_URL i PAYLOAD_SECRET
+npm run payload migrate  # napravi tabele
+npm run seed             # početni sadržaj, samo u prazne kolekcije
+npm run dev              # admin na http://localhost:3000/admin
+```
+
+Provere: `npm run lint`, `npm run typecheck`, `npm run build`.
+
+## Sadržaj (Payload CMS)
+
+- **Procedure** (`cms/collections/procedures.ts`): cene, trajanje, koraci, rezultat, pitanja, fotografije. Imaju nacrt i objavljivanje; sajt prikazuje samo objavljene.
+- **Cenovnik**, **Lekari**, **Ordinacije**: redosled na sajtu određuje polje *Redosled*.
+- Posle izmene stranice se osvežavaju same (`cms/hooks/revalidate.ts`), bez novog deploy-a.
+- Kad je `DATABASE_URL` podešen, sajt čita **samo** bazu. Podaci u `src/5-entities/*/model/data.ts` su početni sadržaj.
+- Cene na stranici procedure i u cenovniku su odvojeni unosi: kad se cena menja, menja se na oba mesta.
+- Nova procedura dok nema svoj crtež dobija veliku ikonicu. Crteži su u `src/3-widgets/procedure-explorer/ui/drawings`.
+- **Promena šeme**: izmeniti kolekciju, pa `npm run payload migrate:create ime-izmene` i `npm run generate`.
+
+### Postavljanje na Vercel (jednom)
+
+1. Storage → Neon: integracija sama dodaje `DATABASE_URL`.
+2. Storage → Blob: povezati sa projektom (dodaje `BLOB_READ_WRITE_TOKEN`).
+3. Environment Variables: `PAYLOAD_SECRET` (`openssl rand -hex 32`).
+4. Deploy. `npm run ci` (vidi `vercel.json`) primeni migracije, popuni prazne kolekcije i izgradi sajt.
+5. **Odmah** otvoriti `/admin` i napraviti prvi nalog: dok ga nema, može ga napraviti bilo ko.
+
+## Promenljive okruženja
+
+| Promenljiva | Opis |
+| --- | --- |
+| `DATABASE_URL` | Postgres (Neon). Bez njega sajt prikazuje početni sadržaj iz koda. |
+| `PAYLOAD_SECRET` | Tajni ključ za Payload. Obavezan uz bazu. |
+| `BLOB_READ_WRITE_TOKEN` | Vercel Blob. Bez njega fotografije idu u lokalni `media/` (samo za razvoj). |
+| `NEXT_PUBLIC_SITE_URL` | Pun URL sajta. Podrazumevano `https://reamedika.rs`. |
+| `NEXT_PUBLIC_GOOGLE_VERIFICATION` | Kod za Google Search Console, opciono. |
+
+## Stranice
+
+| Ruta | Sadržaj |
+| --- | --- |
+| `/` | Izbor procedure; za izabranu sve u jednom ekranu na klik: cene, trajanje, kako se radi, ko radi, rezultat, pitanja. Zatim lekari i ordinacije. |
+| `/procedure/[slug]/` | Sve o jednoj proceduri, otvoreno: za čitanje, deljenje i pretraživače |
+| `/cenovnik/` | Cenovnik po kategorijama, sa pretragom koja radi i bez kvačica |
+| `/admin` | Payload admin |
+
+Stare adrese `/usluge/...` za sedam procedura trajno vode na nove (`next.config.ts`).
+
+## Struktura
+
+```
+app/(site)       rute sajta            app/(payload)   admin i API
+cms/             kolekcije, migracije, početni unos
+messages/        svi tekstovi
+src/2-pages      sastav strana         src/3-widgets   celine strane
+src/4-features   header, footer, traka src/5-entities  procedure, lekari, ordinacije, cene
+src/6-shared     dugmad, ikonice, SEO, konfiguracija
+```
+
+Sloj uvozi samo iz slojeva ispod sebe.
+
+## Pre puštanja u rad
+
+Sadržaj je preuzet sa reamedika.rs 25. 12. 2026. Klinika treba da potvrdi:
+
+- **Ko izvodi koju proceduru** (`performedBy`, `performedText`): na starom sajtu ne piše, pa je ovo pretpostavka.
+- **Cene**: cenovnik je izvod, ne ceo.
+- **Emsculpt**: ciklus od 4 tretmana u opisu, a paket od 6 u cenovniku.
+- **Laserska epilacija**: kada se obrijati pre tretmana, na starom sajtu nije isto na svim mestima.
+- **Fotografije**: originali u punoj veličini, pisana saglasnost za pre/posle i lica pacijenata, licenca za naslovnu fotografiju.
+- **Tekst „Ništa ne morate“**: napisan je za ovaj sajt, nije sa starog.
+- **Stare adrese**: preusmeriti i ostale stranice starog sajta.

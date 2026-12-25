@@ -1,0 +1,128 @@
+{
+  "Metadata": {
+    "siteName": "Rea Medika",
+    "imageAlt": "Rea Medika: Savršene ste takve kakve jeste",
+    "keywords": ["estetska medicina", "botoks", "hijaluronski fileri", "HydraFacial", "Morpheus 8", "Ultherapy", "laserska epilacija", "Beograd", "Novi Sad", "Podgorica"],
+    "home": {
+      "title": "Rea Medika · Estetska medicina u Beogradu, Novom Sadu i Podgorici",
+      "description": "Botoks, fileri, HydraFacial, Morpheus 8, Ultherapy, laserska epilacija i Emsculpt. Cene, trajanje, tok tretmana i česta pitanja za svaku proceduru."
+    },
+    "cenovnik": {
+      "title": "Cenovnik",
+      "description": "Cene pregleda, botoksa, filera, HydraFacial i Morpheus 8 tretmana, laserske epilacije i estetske hirurgije u Poliklinici Rea Medika."
+    },
+    "procedure": {
+      "title": "{name}: cena, trajanje i pitanja",
+      "description": "{lead} Cena od {price} RSD, trajanje: {duration}."
+    }
+  },
+  "Common": {
+    "price": "{price} RSD",
+    "from": "od {price} RSD",
+    "home": "Početna"
+  },
+  "Announcement": {
+    "first": "Savršene ste takve kakve jeste.",
+    "second": "A ako poželite još mic, tu smo."
+  },
+  "Header": {
+    "skip": "Preskoči na sadržaj",
+    "nav": "Glavna navigacija",
+    "contact": "Kontakt",
+    "homeLink": "Rea Medika, početna strana",
+    "procedures": "Procedure",
+    "prices": "Cenovnik",
+    "doctors": "Lekari",
+    "clinics": "Ordinacije",
+    "book": "Zakažite",
+    "call": "Pozovite kliniku"
+  },
+  "Hero": {
+    "title": "Savršene ste takve kakve jeste",
+    "text": "A ako poželite još mic, tu smo.",
+    "cta": "Pogledajte procedure",
+    "faceAlt": "Žena sa rukama uz lice gleda pravo u Vas",
+    "treatmentAlt": "Tretman gornje usne, krupni kadar"
+  },
+  "Explorer": {
+    "title": "Šta Vas zanima?",
+    "allPrices": "Ceo cenovnik",
+    "choose": "Izaberite proceduru",
+    "info": "Informacije o proceduri",
+    "performedBy": "Radi {who}",
+    "tabs": {
+      "prices": "Cene",
+      "facts": "Trajanje",
+      "steps": "Kako se radi",
+      "team": "Ko radi",
+      "result": "Rezultat",
+      "faq": "Pitanja"
+    },
+    "select": "Izaberite",
+    "selected": "Izabrano",
+    "meetDoctors": "Upoznajte lekare",
+    "book": "Zakažite pregled",
+    "more": "Više o proceduri",
+    "next": "Sledeće: {name}",
+    "hint": "Kliknite na tačku na licu",
+    "before": "Pre",
+    "after": "Posle"
+  },
+  "Procedure": {
+    "facts": "Trajanje i oporavak",
+    "steps": "Kako se radi",
+    "result": "Kada se vidi rezultat",
+    "faq": "Česta pitanja",
+    "team": "Ko radi",
+    "others": "Ostale procedure",
+    "disclaimer": "Rezultat zavisi od osobe. Da li je tretman za Vas, procenjuje lekar na pregledu."
+  },
+  "Doctors": {
+    "title": "Lekari od kojih uče i drugi lekari",
+    "text": "Dr Davidović predaje na svetskim kongresima estetske medicine. Tim je u Beogradu organizovao prvi međunarodni kongres u ovoj oblasti.",
+    "imageAlt": "Dvoje lekara Rea Medike tokom tretmana"
+  },
+  "Reassurance": {
+    "title": "Ništa ne morate",
+    "text": "Lice koje imate nije greška koju treba ispraviti. Ako Vam bora ne smeta, ne smeta ni nama. Ako želite da izgledate odmornije, lekar će Vam reći šta je dovoljno, a šta je previše. I dalje ćete ličiti na sebe.",
+    "cta": "Zakažite razgovor"
+  },
+  "Clinics": {
+    "title": "Naše ordinacije",
+    "text": "Dođite u ordinaciju koja Vam je najbliža ili pišite na <link>WhatsApp</link>.",
+    "imageAlt": "Recepcija ordinacije u Novom Sadu"
+  },
+  "Services": {
+    "exam": "Lekarski pregled",
+    "examPrice": "{price} RSD",
+    "examPrices": "{price} RSD, specijalistički {specialist} RSD",
+    "consultation": "Konsultacija za epilaciju",
+    "consultationPrice": "Besplatna"
+  },
+  "Cenovnik": {
+    "title": "Cenovnik",
+    "search": "Pronađite proceduru ili regiju",
+    "placeholder": "Na primer: podočnjaci",
+    "categories": "Kategorije",
+    "results": "Rezultati za „{query}“",
+    "empty": "Nema takve stavke. Probajte kraći pojam ili pozovite <phone></phone>.",
+    "note": "Sve cene su u dinarima. Kod raspona, tačan iznos određuje lekar na pregledu."
+  },
+  "Footer": {
+    "nav": "Stranice",
+    "contact": "Kontakt",
+    "copyright": "© {year} Poliklinika Rea Medika",
+    "madeBy": "Sajt izradio:"
+  },
+  "NotFound": {
+    "title": "Ova stranica ne postoji",
+    "text": "Možda je premeštena. Sve procedure i cene su na početnoj strani.",
+    "home": "Nazad na početnu"
+  },
+  "Error": {
+    "title": "Stranica trenutno ne može da se učita",
+    "text": "Pokušajte ponovo za koji trenutak ili nas pozovite.",
+    "retry": "Pokušajte ponovo",
+    "home": "Nazad na početnu"
+  }
+}

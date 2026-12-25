@@ -1,0 +1,18 @@
+import type { CollectionConfig } from "payload";
+
+import { revalidateAfterChange, revalidateAfterDelete } from "../hooks/revalidate";
+import { orderField } from "../lib/fields";
+
+export const Doctors: CollectionConfig = {
+  slug: "doctors",
+  labels: { singular: "Lekar", plural: "Lekari" },
+  admin: { useAsTitle: "name", defaultColumns: ["name", "specialty", "order"], group: "Sadržaj" },
+  defaultSort: "order",
+  access: { read: () => true },
+  hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
+  fields: [
+    { name: "name", label: "Ime i titula", type: "text", required: true },
+    { name: "specialty", label: "Specijalnost", type: "text", required: true },
+    orderField,
+  ],
+};
