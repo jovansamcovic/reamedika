@@ -1,8 +1,7 @@
+import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 import { ButtonLink } from "@/src/6-shared/ui/button";
-
-import { TeamPhoto } from "./team-photo";
 
 const FACTS = ["start", "world", "sesiam", "work"] as const;
 
@@ -13,13 +12,17 @@ export function About() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-stone">
-        <p className="flex justify-between gap-5 px-4 pt-[18px] text-[15px]">
+      <section>
+        <p className="flex justify-between gap-5 px-4 pt-1.5 pb-3 text-[15px] md:px-6">
           <span>{t("lead")}</span>
           <span className="whitespace-nowrap">{t("since")}</span>
         </p>
-        <h1 className="ui-masthead mt-[22px] !text-[19.8vw] sm:mt-[2.6vw]">{t("title")}</h1>
-        <TeamPhoto alt={doctors("imageAlt")} />
+        {/* Cela fotografija u tri sloja: pozadina, naslov, pa isečeni lekari, da naslov stoji iza glava. */}
+        <div className="relative overflow-hidden">
+          <Image src="/photos/lekari-pozadina.webp" alt={doctors("imageAlt")} width={2192} height={1228} loading="eager" fetchPriority="high" sizes="100vw" className="block h-auto w-full" />
+          <h1 className="ui-masthead absolute inset-x-0 top-[2.6vw] !text-[19.8vw]">{t("title")}</h1>
+          <Image src="/photos/lekari-napred.webp" alt="" width={2192} height={680} loading="eager" sizes="100vw" className="pointer-events-none absolute inset-x-0 top-0 h-auto w-full" />
+        </div>
       </section>
 
       <section className="px-4 py-[clamp(48px,8vw,112px)] md:px-6">

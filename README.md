@@ -39,7 +39,7 @@ Provere: `npm run lint`, `npm run typecheck`, `npm run build`.
 - **Tekstovi sa starog sajta** (članci, opisi većine usluga, celi albumi, biografije) još su tamo i na njih se linkuje. Pre nego što novi sajt preuzme domen, treba ih preseliti, ili stari sajt prebaciti na poddomen i upisati ga u `NEXT_PUBLIC_OLD_SITE_URL` (biografije se menjaju u adminu).
 - **Pitanja i utisci** se šalju kroz WhatsApp; sajt ih ne čuva.
 - Portret lekara je polje *Portret* u adminu; dok je prazno, koristi se `public/photos/lekari`.
-- Grupna fotografija lekara je `public/photos/lekari-tim.webp`; menja se u kodu kad se tim promeni.
+- Grupna fotografija lekara na `/o-nama/` su dva sloja istog kadra, `lekari-pozadina.webp` i `lekari-napred.webp` (isečeni lekari), sa naslovom između. Menjaju se zajedno, u kodu.
 - Posle izmene stranice se osvežavaju same (`cms/hooks/revalidate.ts`), bez novog deploy-a.
 - Kad je `DATABASE_URL` podešen, sajt čita **samo** bazu. Podaci u `src/5-entities/*/model/data.ts` su početni sadržaj.
 - Cene na stranici procedure i u cenovniku su odvojeni unosi: kad se cena menja, menja se na oba mesta.
