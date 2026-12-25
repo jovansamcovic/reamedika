@@ -3,13 +3,51 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 
-/** Na telefonu je grupna slika šira od ekrana i pomera se prstom; kreće od sredine, gde je osnivačica. */
+/**
+ * Na telefonu je grupna slika šira od ekrana. Dok se strana skroluje nadole, slika klizi udesno,
+ * pa korisnik prođe kroz sve lekare: levi kraj se vidi kad cela slika uđe u ekran, a desni kad
+ * dođe do vrha. Ko je sam pomeri prstom u stranu, preuzima je i ona se više ne pomera sama.
+ */
 export function TeamPhoto({ alt }: { alt: string }) {
   const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const element = box.current;
-    if (element) element.scrollLeft = (element.scrollWidth - element.clientWidth) / 2;
+    if (!element || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let frame = 0;
+    let last = element.scrollLeft;
+
+    const follow = () => {
+      frame = 0;
+      const hidden = element.scrollWidth - element.clientWidth;
+      if (hidden <= 0) return; // Na širem ekranu cela slika stane.
+
+      const { top, height } = element.getBoundingClientRect();
+      const travel = window.innerHeight - height;
+      const progress = travel > 0 ? 1 - top / travel : 0;
+      element.scrollLeft = hidden * Math.min(1, Math.max(0, progress));
+      last = element.scrollLeft;
+    };
+    const onPageScroll = () => {
+      frame ||= requestAnimationFrame(follow);
+    };
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onPageScroll);
+      window.removeEventListener("resize", onPageScroll);
+      element.removeEventListener("scroll", onSwipe);
+    };
+    // Pomeraj koji nije naš znači da je korisnik prevukao sliku.
+    const onSwipe = () => {
+      if (Math.abs(element.scrollLeft - last) > 2) stop();
+    };
+
+    follow();
+    window.addEventListener("scroll", onPageScroll, { passive: true });
+    window.addEventListener("resize", onPageScroll);
+    element.addEventListener("scroll", onSwipe, { passive: true });
+    return stop;
   }, []);
 
   return (
