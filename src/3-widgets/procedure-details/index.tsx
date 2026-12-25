@@ -83,7 +83,7 @@ export function ProcedureDetails({ procedure }: { procedure: Procedure }) {
               {t("team")}
             </h2>
             <p className="mt-4 max-w-[36em]">{procedure.performedText}</p>
-            <Link href="/#lekari" className="ui-link mt-2">
+            <Link href="/o-nama#tim" className="ui-link mt-2">
               {ui("meetDoctors")}
             </Link>
           </div>

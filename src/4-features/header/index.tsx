@@ -2,8 +2,10 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/src/i18n/navigation";
-import { ORG, telHref, whatsappHref } from "@/src/6-shared/config";
+import { NAV, ORG, telHref, whatsappHref } from "@/src/6-shared/config";
 import { Icon } from "@/src/6-shared/ui/icon";
+
+import { Menu } from "./menu";
 
 const ITEM = "ui-up inline-flex min-h-11 items-center leading-none no-underline underline-offset-[5px] hover:underline";
 
@@ -15,19 +17,17 @@ export function Header() {
       <a href="#sadrzaj" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">
         {t("skip")}
       </a>
-      <div className="grid h-[50px] grid-cols-[1fr_auto_1fr] items-center border border-line text-[14px]">
+      <div className="grid h-[50px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center border border-line text-[14px]">
         <nav aria-label={t("nav")} className="flex h-full items-center gap-3.5 pl-3 sm:pl-4 md:gap-5">
-          <Link href="/#procedure" className={ITEM}>
-            {t("procedures")}
+          <Menu items={NAV.map(({ key, href }) => ({ href, label: t(key) }))} />
+          <Link href="/usluge" className={`${ITEM} max-md:hidden`}>
+            {t("services")}
           </Link>
-          <Link href="/cenovnik" className={`${ITEM} max-sm:hidden`}>
+          <Link href="/cenovnik" className={`${ITEM} max-md:hidden`}>
             {t("prices")}
           </Link>
-          <Link href="/#lekari" className={`${ITEM} max-sm:hidden`}>
-            {t("doctors")}
-          </Link>
-          <Link href="/#ordinacije" className={`${ITEM} max-md:hidden`}>
-            {t("clinics")}
+          <Link href="/o-nama" className={`${ITEM} max-lg:hidden`}>
+            {t("about")}
           </Link>
         </nav>
 

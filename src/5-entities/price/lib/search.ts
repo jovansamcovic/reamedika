@@ -1,12 +1,6 @@
-import type { PriceGroup, PriceItem } from "../model/types";
+import { normalize } from "@/src/6-shared/lib/normalize";
 
-/** „Podočnjaci“ → „podocnjaci“, da pretraga radi i bez kvačica. */
-const normalize = (text: string) =>
-  text
-    .toLowerCase()
-    .replace(/đ/g, "dj")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
+import type { PriceGroup, PriceItem } from "../model/types";
 
 export type PriceHit = PriceItem & { group: string };
 

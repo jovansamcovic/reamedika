@@ -49,7 +49,7 @@ export function TabContent({ procedure, tab, option, onOption }: Props) {
       return (
         <>
           <p className="ui-card !p-[18px]">{procedure.performedText}</p>
-          <Link href="/#lekari" className="ui-link">
+          <Link href="/o-nama#tim" className="ui-link">
             {t("meetDoctors")}
           </Link>
         </>

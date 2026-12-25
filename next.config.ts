@@ -16,6 +16,8 @@ const OLD_ROUTES: [string, string][] = [
   ["/usluge/ultherapy-prime", "/procedure/ultherapy-prime/"],
   ["/usluge/laserska-epilacija", "/procedure/laserska-epilacija/"],
   ["/usluge/emsculpt-neo-laser", "/procedure/emsculpt-neo/"],
+  ["/reamedika-blog", "/blog/"],
+  ["/edukacije/:kurs", "/edukacije/"],
 ];
 
 const nextConfig: NextConfig = {
@@ -41,10 +43,14 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    return OLD_ROUTES.flatMap(([source, destination]) => [
-      { source, destination, permanent: true },
-      { source: `${source}/`, destination, permanent: true },
-    ]);
+    return [
+      ...OLD_ROUTES.flatMap(([source, destination]) => [
+        { source, destination, permanent: true },
+        { source: `${source}/`, destination, permanent: true },
+      ]),
+      // Privremeno: opisi ovih usluga još nisu preseljeni, pa stari linkovi vode na spisak.
+      { source: "/usluge/:usluga", destination: "/usluge/", permanent: false },
+    ];
   },
 };
 

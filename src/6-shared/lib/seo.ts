@@ -7,7 +7,7 @@ import { ORG, SITE_URL } from "@/src/6-shared/config";
 
 export const SHARE_IMAGE = { url: "/og-image.png", width: 1200, height: 630 };
 
-type PageKey = "home" | "cenovnik";
+type PageKey = "home" | "cenovnik" | "usluge" | "oNama" | "edukacije" | "mediji" | "galerija" | "kontakt" | "utisci" | "blog";
 
 type Options = {
   locale: string;

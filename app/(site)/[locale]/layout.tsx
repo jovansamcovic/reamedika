@@ -19,7 +19,7 @@ type LocaleParams = { params: Promise<{ locale: string }> };
 export const revalidate = 3600;
 
 /** Samo tekst koji koriste klijentske komponente; ostalo se iscrta na serveru i ne šalje se dvaput. */
-const CLIENT_NAMESPACES = ["Common", "Explorer", "Cenovnik", "Doctors", "Clinics", "Error"] as const;
+const CLIENT_NAMESPACES = ["Common", "Explorer", "Cenovnik", "Menu", "Services", "Testimonials", "Faq", "Blog", "Gallery", "Message", "Clinics", "Error"] as const;
 
 export const viewport: Viewport = {
   themeColor: "#ffffff",

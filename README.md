@@ -35,6 +35,10 @@ Provere: `npm run lint`, `npm run typecheck`, `npm run build`.
 - **Procedure** (`cms/collections/procedures.ts`): cene, trajanje, koraci, rezultat, pitanja, fotografije. Imaju nacrt i objavljivanje; sajt prikazuje samo objavljene.
 - **Cenovnik**, **Lekari**, **Ordinacije**: redosled na sajtu određuje polje *Redosled*.
 - **Ordinacije** imaju tačku na mapi (lepi se iz Google mapa); klik na mapu otvara putanju. **Lekari** imaju link ka biografiji.
+- **Usluge, edukacije, mediji, galerija, utisci, česta pitanja i spisak tekstova** menjaju se u kodu: `src/5-entities/*/model/data.ts`.
+- **Tekstovi sa starog sajta** (članci, opisi većine usluga, celi albumi, biografije) još su tamo i na njih se linkuje. Pre nego što novi sajt preuzme domen, treba ih preseliti, ili stari sajt prebaciti na poddomen i upisati ga u `NEXT_PUBLIC_OLD_SITE_URL` (biografije se menjaju u adminu).
+- **Pitanja i utisci** se šalju kroz WhatsApp; sajt ih ne čuva.
+- Portret lekara je polje *Portret* u adminu; dok je prazno, koristi se `public/photos/lekari`.
 - Grupna fotografija lekara je `public/photos/lekari-tim.webp`; menja se u kodu kad se tim promeni.
 - Posle izmene stranice se osvežavaju same (`cms/hooks/revalidate.ts`), bez novog deploy-a.
 - Kad je `DATABASE_URL` podešen, sajt čita **samo** bazu. Podaci u `src/5-entities/*/model/data.ts` su početni sadržaj.
@@ -58,13 +62,19 @@ Provere: `npm run lint`, `npm run typecheck`, `npm run build`.
 | `PAYLOAD_SECRET` | Tajni ključ za Payload. Obavezan uz bazu. |
 | `BLOB_READ_WRITE_TOKEN` | Vercel Blob. Bez njega fotografije idu u lokalni `media/` (samo za razvoj). |
 | `NEXT_PUBLIC_SITE_URL` | Pun URL sajta. Podrazumevano `https://reamedika.rs`. |
+| `NEXT_PUBLIC_OLD_SITE_URL` | Adresa starog sajta, dok se tekstovi ne presele. Podrazumevano `https://reamedika.rs`. |
 | `NEXT_PUBLIC_GOOGLE_VERIFICATION` | Kod za Google Search Console, opciono. |
 
 ## Stranice
 
 | Ruta | Sadržaj |
 | --- | --- |
-| `/` | Izbor procedure; za izabranu sve u jednom ekranu na klik: cene, trajanje, kako se radi, ko radi, rezultat, pitanja. Zatim lekari i ordinacije sa mapom. |
+| `/` | Izbor procedure; za izabranu sve u jednom ekranu na klik: cene, trajanje, kako se radi, ko radi, rezultat, pitanja. Zatim grupe usluga, utisci poznatih, česta pitanja, blog, pitanje lekaru i ordinacije sa mapom. |
+| `/usluge/` | Sve usluge po grupama, sa pretragom |
+| `/o-nama/` | Priča klinike i stručni tim sa portretima |
+| `/edukacije/` | Šest kurseva za lekare i stomatologe |
+| `/mediji/`, `/galerija/`, `/vasi-utisci/`, `/blog/` | Gostovanja, prostor i događaji, utisci, spisak tekstova |
+| `/kontakt/` | Ordinacije sa mapom i pitanje lekaru |
 | `/procedure/[slug]/` | Sve o jednoj proceduri, otvoreno: za čitanje, deljenje i pretraživače |
 | `/cenovnik/` | Cenovnik po kategorijama, sa pretragom koja radi i bez kvačica |
 | `/admin` | Payload admin |

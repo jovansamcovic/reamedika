@@ -25,6 +25,38 @@
     "procedure": {
       "title": "{name}: cena, trajanje i pitanja",
       "description": "{lead} Cena od {price} RSD, trajanje: {duration}."
+    },
+    "usluge": {
+      "title": "Usluge",
+      "description": "Sve usluge Poliklinike Rea Medika: tretmani bez hirurgije, laseri i aparati, hirurgija lica i hirurgija tela."
+    },
+    "oNama": {
+      "title": "O nama i lekari",
+      "description": "Poliklinika Rea Medika radi od 2018. godine. Upoznajte tim koji vodi doc. dr Kristina Davidović."
+    },
+    "edukacije": {
+      "title": "Edukacije za lekare",
+      "description": "Akreditovane edukacije za lekare i stomatologe: botulinski toksin, fileri, mezoterapija, PRP, hemijski pilinzi i niti."
+    },
+    "mediji": {
+      "title": "Mediji",
+      "description": "Intervjui, podkasti i članci o Poliklinici Rea Medika i doc. dr Kristini Davidović."
+    },
+    "galerija": {
+      "title": "Galerija",
+      "description": "Pogledajte ordinacije Rea Medike u Beogradu i Novom Sadu i fotografije sa događaja."
+    },
+    "kontakt": {
+      "title": "Kontakt",
+      "description": "Adrese, radno vreme, telefoni i putanja do ordinacija Rea Medike u Beogradu, Novom Sadu i Podgorici."
+    },
+    "utisci": {
+      "title": "Vaši utisci",
+      "description": "Šta o Poliklinici Rea Medika kažu oni koji su bili kod nas. Podelite i svoj utisak."
+    },
+    "blog": {
+      "title": "Blog",
+      "description": "Tekstovi o botoksu, filerima, nezi kože, laserskoj epilaciji i hirurgiji."
     }
   },
   "Common": {
@@ -43,10 +75,16 @@
     "homeLink": "Rea Medika, početna strana",
     "procedures": "Procedure",
     "prices": "Cenovnik",
-    "doctors": "Lekari",
-    "clinics": "Ordinacije",
     "book": "Zakažite",
-    "call": "Pozovite kliniku"
+    "call": "Pozovite kliniku",
+    "services": "Usluge",
+    "about": "O nama",
+    "education": "Edukacije",
+    "media": "Mediji",
+    "gallery": "Galerija",
+    "contactPage": "Kontakt",
+    "reviews": "Vaši utisci",
+    "blog": "Blog"
   },
   "Hero": {
     "title": "Savršene ste takve kakve jeste",
@@ -89,10 +127,7 @@
   },
   "Doctors": {
     "title": "Lekari",
-    "text": "Lekari od kojih uče i drugi lekari",
-    "lead": "{name} i tim",
     "imageAlt": "Doc. dr Kristina Davidović u sredini, oko nje devet lekara Rea Medike",
-    "choose": "Izaberite lekara",
     "profile": "Biografija"
   },
   "Reassurance": {
@@ -148,5 +183,133 @@
     "text": "Pokušajte ponovo za koji trenutak ili nas pozovite.",
     "retry": "Pokušajte ponovo",
     "home": "Nazad na početnu"
+  },
+  "Menu": {
+    "open": "Meni",
+    "close": "Zatvori",
+    "title": "Meni"
+  },
+  "About": {
+    "title": "O nama",
+    "lead": "Lekari od kojih uče i drugi lekari",
+    "since": "od 2018.",
+    "statement": "Rea Medika je nastala iz godina rada i stalnog usavršavanja nekoliko mladih lekara. Učenje se tu nije završilo: danas uče i druge.",
+    "facts": {
+      "start": {
+        "title": "Sredina 2018.",
+        "text": "Otvaramo polikliniku u Beogradu. Uz radiologiju i internu medicinu, u regionu nas najviše znaju po estetskoj medicini i plastičnoj hirurgiji."
+      },
+      "world": {
+        "title": "Kongresi",
+        "text": "Tim vodi doc. dr Kristina Davidović. Na velikim svetskim kongresima, kao što je IMCAS, ona i predaje i podučava druge lekare, a tim odatle donosi novine u Srbiju."
+      },
+      "sesiam": {
+        "title": "SESIAM",
+        "text": "Sa kolegama smo osnovali udruženje SESIAM. Ono je organizovalo prvi međunarodni kongres estetske i anti-aging medicine u Beogradu, a praktični deo učio se na treninzima u našoj klinici."
+      },
+      "work": {
+        "title": "Šta radimo",
+        "text": "Od nehirurškog liftinga i korekcije nosa filerom, preko laserske liposukcije i hirurgije lica i tela, do novijih metoda transplantacije kose."
+      }
+    },
+    "team": "Stručni tim",
+    "services": "Pogledajte usluge",
+    "gallery": "Pogledajte ordinacije"
+  },
+  "Services": {
+    "title": "Usluge",
+    "search": "Pronađite uslugu",
+    "placeholder": "Na primer: ožiljci",
+    "results": "Rezultati za „{query}“",
+    "empty": "Nema takve usluge. Probajte drugu reč ili pozovite <phone></phone>.",
+    "opensOld": "otvara se u novom prozoru",
+    "homeTitle": "Sve usluge",
+    "count": "{count, plural, one {# usluga} few {# usluge} other {# usluga}}",
+    "note": "Koji tretman je za Vas, procenjuje lekar na pregledu.",
+    "prices": "Ceo cenovnik"
+  },
+  "Education": {
+    "title": "Edukacije",
+    "lead": "Za lekare i stomatologe koji žele da rade estetsku medicinu.",
+    "imageAlt": "Lekarka pokazuje tehniku na modelu lica",
+    "coursesTitle": "Šest kurseva",
+    "learn": "Šta se uči",
+    "facts": {
+      "who": {
+        "title": "Ko može",
+        "text": "Doktori medicine i stomatologije, opšte prakse ili sa bilo kojom specijalizacijom."
+      },
+      "levels": {
+        "title": "Dva nivoa",
+        "text": "Osnovni i napredni, u odvojenim terminima. Za napredni je potreban sertifikat osnovnog."
+      },
+      "certificate": {
+        "title": "Sertifikat",
+        "text": "Edukacije su akreditovane. Sertifikat Vam služi i za prijavu nove tehnologije Ministarstvu zdravlja."
+      },
+      "after": {
+        "title": "I posle kursa",
+        "text": "Edukator, licencirani expert trainer, ostaje u kontaktu, po želji dolazi na Vaše prve procedure i pomaže oko nabavke materijala."
+      }
+    },
+    "scope": "Kursevi obuhvataju procedure za koje nisu potrebne operaciona sala ni opšta anestezija.",
+    "contact": "Termini i prijava",
+    "call": "Pozovite {phone}"
+  },
+  "MediaPage": {
+    "title": "Mediji",
+    "lead": "Intervjui, podkasti i članci o klinici i doc. dr Kristini Davidović.",
+    "video": "Video",
+    "newTab": "otvara se u novom prozoru"
+  },
+  "Gallery": {
+    "title": "Galerija",
+    "rooms": "Ordinacije",
+    "events": "Događaji",
+    "whole": "Ceo album",
+    "open": "Uvećaj: {alt}",
+    "close": "Zatvori",
+    "previous": "Prethodna",
+    "next": "Sledeća",
+    "photo": "Fotografija"
+  },
+  "Contact": {
+    "title": "Kontakt",
+    "lead": "Najbrže je telefonom ili preko WhatsApp-a. Birajte ordinaciju koja Vam je bliža."
+  },
+  "Testimonials": {
+    "title": "Poznati o nama",
+    "choose": "Izaberite osobu",
+    "all": "Svi utisci",
+    "pageTitle": "Vaši utisci",
+    "lead": "Šta kažu oni koji su bili kod nas."
+  },
+  "Faq": {
+    "title": "Česta pitanja",
+    "topics": "Teme"
+  },
+  "Blog": {
+    "title": "Blog",
+    "homeTitle": "Sa bloga",
+    "all": "Svi tekstovi",
+    "topics": "Teme",
+    "everything": "Sve",
+    "newTab": "otvara se u novom prozoru"
+  },
+  "Message": {
+    "questionTitle": "Pitajte doktora",
+    "questionText": "Niste našli odgovor? Napišite pitanje, stiže na WhatsApp klinike.",
+    "reviewTitle": "Bili ste kod nas?",
+    "reviewText": "Pohvala, zamerka ili predlog, sve nam znači.",
+    "name": "Ime i prezime",
+    "question": "Vaše pitanje",
+    "review": "Vaš utisak",
+    "rating": "Ocena",
+    "ratingValue": "{value} od 5",
+    "send": "Pošaljite preko WhatsApp-a",
+    "privacy": "Otvara se WhatsApp sa Vašom porukom, a Vi je tamo pošaljete. Sajt ne čuva ništa.",
+    "call": "Radije biste telefonom? {phone}",
+    "questionMessage": "Zdravo, ja sam {name}. Imam pitanje: {message}",
+    "reviewMessage": "Zdravo, ja sam {name}. Moj utisak ({rating}/5): {message}"
   }
 }

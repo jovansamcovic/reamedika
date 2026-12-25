@@ -17,3 +17,12 @@ export const ORG = {
 export const telHref = (phone: string) => `tel:${phone.replace(/\s/g, "")}`;
 
 export const whatsappHref = `https://wa.me/${ORG.whatsapp.replace(/\D/g, "")}`;
+
+/**
+ * Stari sajt, dok se njegovi tekstovi (članci, opisi usluga, albumi) ne presele na novi.
+ * Kad novi sajt preuzme domen, stari preseliti na poddomen i upisati ga ovde, da linkovi ne puknu.
+ */
+export const OLD_SITE_URL = (process.env.NEXT_PUBLIC_OLD_SITE_URL ?? "https://reamedika.rs").replace(/\/$/, "");
+
+/** „/lipoliza-tretman/“ → puna adresa na starom sajtu. */
+export const oldSite = (path: string) => `${OLD_SITE_URL}${path}`;

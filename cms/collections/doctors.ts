@@ -14,6 +14,7 @@ export const Doctors: CollectionConfig = {
     { name: "name", label: "Ime i titula", type: "text", required: true },
     { name: "specialty", label: "Specijalnost", type: "text", required: true },
     { name: "profileUrl", label: "Biografija (https://…)", type: "text", admin: { description: "Opciono. Bez adrese se link ne prikazuje." } },
+    { name: "photo", label: "Portret", type: "upload", relationTo: "media", admin: { description: "Kvadratna fotografija na beloj pozadini. Dok je nema, koristi se početna, ako postoji." } },
     orderField,
   ],
 };
