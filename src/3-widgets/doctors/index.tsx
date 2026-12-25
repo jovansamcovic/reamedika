@@ -1,25 +1,26 @@
 import { useTranslations } from "next-intl";
 
 import type { Doctor } from "@/src/5-entities/doctor";
-import { PhotoTile } from "@/src/6-shared/ui/photo-tile";
 
+import { DoctorNames } from "./ui/doctor-names";
+import { TeamPhoto } from "./ui/team-photo";
+
+/** Tim kao naslovna strana časopisa: naslov iza glava, imena sitno u dnu. */
 export function Doctors({ doctors }: { doctors: Doctor[] }) {
   const t = useTranslations("Doctors");
+  if (doctors.length === 0) return null;
 
   return (
-    <section id="lekari" aria-labelledby="lekari-naslov" className="grid border-b border-line sm:grid-cols-2">
-      <PhotoTile src="/photos/lekari.webp" alt={t("imageAlt")} title={t("title")} titleId="lekari-naslov" position="40% 50%" />
-      <div className="flex flex-col">
-        <p className="max-w-[36em] px-4 pt-[22px] pb-5">{t("text")}</p>
-        <ul className="flex flex-1 flex-col">
-          {doctors.map((doctor) => (
-            <li key={doctor.name} className="flex flex-1 flex-wrap items-center justify-between gap-x-[18px] gap-y-1 border-t border-line px-4 py-[11px]">
-              <span className="font-medium">{doctor.name}</span>
-              <span className="text-[14px] text-ash">{doctor.specialty}</span>
-            </li>
-          ))}
-        </ul>
+    <section id="lekari" aria-labelledby="lekari-naslov" className="relative overflow-hidden bg-stone">
+      <div className="flex justify-between gap-5 px-4 pt-[18px] text-[15px]">
+        <p>{t("text")}</p>
+        <p className="max-sm:hidden">{t("lead", { name: doctors[0].name })}</p>
       </div>
+      <h2 id="lekari-naslov" className="ui-masthead mt-[22px] sm:mt-[2.6vw]">
+        {t("title")}
+      </h2>
+      <TeamPhoto alt={t("imageAlt")} />
+      <DoctorNames doctors={doctors} />
     </section>
   );
 }

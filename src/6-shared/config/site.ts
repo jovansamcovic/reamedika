@@ -9,6 +9,8 @@ export const ORG = {
   /** Glavni broj za zakazivanje (TC Galerija). */
   phone: "+381 64 4455 600",
   whatsapp: "+381 69 445 5601",
+  instagram: "https://www.instagram.com/reamedika/",
+  facebook: "https://www.facebook.com/reamedika",
 } as const;
 
 /** „+381 64 4455 600“ → „tel:+381644455600“ */

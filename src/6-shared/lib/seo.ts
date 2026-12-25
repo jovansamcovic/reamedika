@@ -80,6 +80,9 @@ export function clinicJsonLd(locale: string, clinics: Clinic[]) {
         addressLocality: clinic.city,
         addressCountry: clinic.country,
       },
+      ...(clinic.position && {
+        geo: { "@type": "GeoCoordinates", latitude: clinic.position.lat, longitude: clinic.position.lng },
+      }),
     })),
   };
 }

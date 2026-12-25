@@ -13,6 +13,7 @@ export const Doctors: CollectionConfig = {
   fields: [
     { name: "name", label: "Ime i titula", type: "text", required: true },
     { name: "specialty", label: "Specijalnost", type: "text", required: true },
+    { name: "profileUrl", label: "Biografija (https://…)", type: "text", admin: { description: "Opciono. Bez adrese se link ne prikazuje." } },
     orderField,
   ],
 };

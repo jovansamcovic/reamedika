@@ -359,6 +359,10 @@ export interface Doctor {
   name: string;
   specialty: string;
   /**
+   * Opciono. Bez adrese se link ne prikazuje.
+   */
+  profileUrl?: string | null;
+  /**
    * Manji broj ide ranije.
    */
   order: number;
@@ -383,6 +387,10 @@ export interface Clinic {
    * Sa pozivnim brojem, npr. +381 64 4455 600
    */
   phone: string;
+  /**
+   * Google mape → desni klik na mesto → klik na brojeve (kopiraju se) → nalepite ovde. Prazno = bez mape.
+   */
+  coordinates?: string | null;
   /**
    * Manji broj ide ranije.
    */
@@ -592,6 +600,7 @@ export interface PriceGroupsSelect<T extends boolean = true> {
 export interface DoctorsSelect<T extends boolean = true> {
   name?: T;
   specialty?: T;
+  profileUrl?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -607,6 +616,7 @@ export interface ClinicsSelect<T extends boolean = true> {
   address?: T;
   hours?: T;
   phone?: T;
+  coordinates?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;

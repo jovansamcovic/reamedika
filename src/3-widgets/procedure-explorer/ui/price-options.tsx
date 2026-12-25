@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 
+import { Link } from "@/src/i18n/navigation";
 import type { ProcedureOption } from "@/src/5-entities/procedure";
 
 type Props = { options: ProcedureOption[]; selected: number; onSelect: (index: number) => void };
@@ -29,9 +30,14 @@ export function PriceOptions({ options, selected, onSelect }: Props) {
           </span>
         </button>
       ))}
-      <p aria-live="polite" className="mt-0.5 text-[14px] text-ash">
-        {options[selected]?.note}
-      </p>
+      <div className="mt-0.5 flex flex-wrap items-baseline justify-between gap-x-5 text-[14px]">
+        <p aria-live="polite" className="text-ash">
+          {options[selected]?.note}
+        </p>
+        <Link href="/cenovnik" className="ui-link !min-h-8">
+          {t("allPrices")}
+        </Link>
+      </div>
     </>
   );
 }

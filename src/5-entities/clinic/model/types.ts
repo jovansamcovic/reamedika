@@ -7,4 +7,6 @@ export type Clinic = {
   address: string;
   hours: string;
   phone: string;
+  /** Tačka na mapi; bez nje se prikazuje samo adresa i link ka Google mapama. */
+  position: { lat: number; lng: number } | null;
 };

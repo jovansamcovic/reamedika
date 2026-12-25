@@ -1,6 +1,7 @@
 import type { CollectionConfig } from "payload";
 
 import { revalidateAfterChange, revalidateAfterDelete } from "../hooks/revalidate";
+import { parseCoordinates } from "../../src/5-entities/clinic/lib/coordinates";
 import { orderField } from "../lib/fields";
 
 export const Clinics: CollectionConfig = {
@@ -33,6 +34,17 @@ export const Clinics: CollectionConfig = {
     { name: "address", label: "Adresa", type: "text", required: true },
     { name: "hours", label: "Radno vreme", type: "text", required: true },
     { name: "phone", label: "Telefon", type: "text", required: true, admin: { description: "Sa pozivnim brojem, npr. +381 64 4455 600" } },
+    {
+      name: "coordinates",
+      label: "Tačka na mapi",
+      type: "text",
+      admin: {
+        placeholder: "44.8029, 20.4460",
+        description: "Google mape → desni klik na mesto → klik na brojeve (kopiraju se) → nalepite ovde. Prazno = bez mape.",
+      },
+      validate: (value: string | null | undefined) =>
+        !value?.trim() || parseCoordinates(value) ? true : "Upišite dva broja, npr. 44.8029, 20.4460",
+    },
     orderField,
   ],
 };
