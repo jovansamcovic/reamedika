@@ -54,6 +54,10 @@ p {
   outline-offset: 2px;
 }
 
+dialog:focus {
+  outline: none;
+}
+
 ::selection {
   background: var(--color-butter);
   color: var(--color-ink);

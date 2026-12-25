@@ -5,6 +5,7 @@ import { useRef } from "react";
 
 import { Link, usePathname } from "@/src/i18n/navigation";
 import { ORG, telHref, whatsappHref } from "@/src/6-shared/config";
+import { openDialog } from "@/src/6-shared/lib/open-dialog";
 import { buttonClass } from "@/src/6-shared/ui/button";
 
 type Props = { items: { href: string; label: string }[] };
@@ -20,7 +21,7 @@ export function Menu({ items }: Props) {
     <>
       <button
         type="button"
-        onClick={() => dialog.current?.showModal()}
+        onClick={() => openDialog(dialog.current)}
         aria-haspopup="dialog"
         className="ui-up inline-flex h-full min-w-11 items-center gap-2.5 text-[14px] leading-none focus-visible:-outline-offset-2"
       >
@@ -31,7 +32,7 @@ export function Menu({ items }: Props) {
         <span className="max-sm:sr-only">{t("open")}</span>
       </button>
 
-      <dialog ref={dialog} aria-label={t("title")} className="fade fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-butter text-ink">
+      <dialog ref={dialog} tabIndex={-1} aria-label={t("title")} className="fade fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-butter text-ink">
         <div className="flex min-h-full flex-col px-5 pt-3 pb-7 sm:px-8">
           <button type="button" onClick={close} className="ui-up inline-flex min-h-11 items-center self-end text-[14px]">
             {t("close")}
