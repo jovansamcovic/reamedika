@@ -363,6 +363,10 @@ export interface Doctor {
    */
   profileUrl?: string | null;
   /**
+   * Kvadratna fotografija na beloj pozadini. Dok je nema, koristi se početna, ako postoji.
+   */
+  photo?: (number | null) | Media;
+  /**
    * Manji broj ide ranije.
    */
   order: number;
@@ -601,6 +605,7 @@ export interface DoctorsSelect<T extends boolean = true> {
   name?: T;
   specialty?: T;
   profileUrl?: T;
+  photo?: T;
   order?: T;
   updatedAt?: T;
   createdAt?: T;

@@ -12,6 +12,14 @@ export const revalidate = 3600;
 const PAGES: Page[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/cenovnik/", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/usluge/", priority: 0.9, changeFrequency: "monthly" },
+  { path: "/o-nama/", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/kontakt/", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/blog/", priority: 0.6, changeFrequency: "weekly" },
+  { path: "/edukacije/", priority: 0.5, changeFrequency: "monthly" },
+  { path: "/mediji/", priority: 0.5, changeFrequency: "monthly" },
+  { path: "/galerija/", priority: 0.4, changeFrequency: "monthly" },
+  { path: "/vasi-utisci/", priority: 0.4, changeFrequency: "monthly" },
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

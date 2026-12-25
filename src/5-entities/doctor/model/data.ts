@@ -3,7 +3,7 @@ import type { Doctor } from "./types";
 const PROFILE = "https://reamedika.rs/o-nama";
 
 /** Lekari sa reamedika.rs (25. 12. 2026). Ulaze u bazu kroz `npm run seed`. */
-export const DOCTORS: Doctor[] = [
+export const DOCTORS: Omit<Doctor, "photo">[] = [
   { name: "Doc. dr Kristina Davidović", specialty: "osnivačica, specijalista radiologije", profileUrl: `${PROFILE}/kristina-davidovic/` },
   { name: "Spec. dr Aleksandra Bugarski Aranitović", specialty: "specijalista plastične hirurgije", profileUrl: `${PROFILE}/aleksandra-bugarski/` },
   { name: "Ass. dr Uroš Radivojčević", specialty: "specijalista plastične hirurgije", profileUrl: `${PROFILE}/uros-radivojcevic/` },
