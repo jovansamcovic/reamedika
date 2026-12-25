@@ -7,6 +7,7 @@ Sajt Poliklinike Rea Medika: procedure, cene, lekari i ordinacije.
 - **next-intl 4**: svi tekstovi su u `messages/sr.json`; za sada samo srpski, latinica
 - **Tailwind CSS 4**: boje i font su tema u `app/(site)/globals.css`
 - **Font**: Archivo Variable, hostovan lokalno u `public/fonts` (OFL, bez zahteva ka Google-u)
+- **Mapa**: MapLibre GL sa besplatnim [OpenFreeMap](https://openfreemap.org) podacima, u bojama sajta. Ne treba ključ ni nalog. Dok se ne učita, ili ako ne može, prikazuje se slika mape iz `public/maps`.
 - **Payload CMS 3**: procedure, cenovnik, lekari i ordinacije menjaju se na `/admin`, u istoj Next aplikaciji. Baza je Postgres (Neon), fotografije su na Vercel Blob-u.
 
 ## Pokretanje
@@ -33,6 +34,8 @@ Provere: `npm run lint`, `npm run typecheck`, `npm run build`.
 
 - **Procedure** (`cms/collections/procedures.ts`): cene, trajanje, koraci, rezultat, pitanja, fotografije. Imaju nacrt i objavljivanje; sajt prikazuje samo objavljene.
 - **Cenovnik**, **Lekari**, **Ordinacije**: redosled na sajtu određuje polje *Redosled*.
+- **Ordinacije** imaju tačku na mapi (lepi se iz Google mapa); klik na mapu otvara putanju. **Lekari** imaju link ka biografiji.
+- Grupna fotografija lekara je `public/photos/lekari-tim.webp`; menja se u kodu kad se tim promeni.
 - Posle izmene stranice se osvežavaju same (`cms/hooks/revalidate.ts`), bez novog deploy-a.
 - Kad je `DATABASE_URL` podešen, sajt čita **samo** bazu. Podaci u `src/5-entities/*/model/data.ts` su početni sadržaj.
 - Cene na stranici procedure i u cenovniku su odvojeni unosi: kad se cena menja, menja se na oba mesta.
@@ -61,7 +64,7 @@ Provere: `npm run lint`, `npm run typecheck`, `npm run build`.
 
 | Ruta | Sadržaj |
 | --- | --- |
-| `/` | Izbor procedure; za izabranu sve u jednom ekranu na klik: cene, trajanje, kako se radi, ko radi, rezultat, pitanja. Zatim lekari i ordinacije. |
+| `/` | Izbor procedure; za izabranu sve u jednom ekranu na klik: cene, trajanje, kako se radi, ko radi, rezultat, pitanja. Zatim lekari i ordinacije sa mapom. |
 | `/procedure/[slug]/` | Sve o jednoj proceduri, otvoreno: za čitanje, deljenje i pretraživače |
 | `/cenovnik/` | Cenovnik po kategorijama, sa pretragom koja radi i bez kvačica |
 | `/admin` | Payload admin |
@@ -91,4 +94,6 @@ Sadržaj je preuzet sa reamedika.rs 25. 12. 2026. Klinika treba da potvrdi:
 - **Laserska epilacija**: kada se obrijati pre tretmana, na starom sajtu nije isto na svim mestima.
 - **Fotografije**: originali u punoj veličini, pisana saglasnost za pre/posle i lica pacijenata, licenca za naslovnu fotografiju.
 - **Tekst „Ništa ne morate“**: napisan je za ovaj sajt, nije sa starog.
+- **Biografije lekara** vode na `reamedika.rs/o-nama/...` starog sajta. Kad novi sajt preuzme domen, te strane nestaju: preneti ih ili promeniti linkove.
+- **Podgorica**: tačka na mapi je sredina ulice, ne broj 26.
 - **Stare adrese**: preusmeriti i ostale stranice starog sajta.

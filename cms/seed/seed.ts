@@ -39,7 +39,10 @@ if (await isEmpty("doctors")) {
 }
 if (await isEmpty("clinics")) {
   for (const [index, item] of CLINICS.entries()) {
-    await payload.create({ collection: "clinics", data: { ...item, country: item.country as Clinic["country"], order: order(index) }, context });
+    const { position, ...rest } = item;
+    const coordinates = position ? `${position.lat}, ${position.lng}` : "";
+    const data = { ...rest, coordinates, country: item.country as Clinic["country"], order: order(index) };
+    await payload.create({ collection: "clinics", data, context });
   }
 }
 

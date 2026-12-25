@@ -1,48 +1,33 @@
-import { getTranslations } from "next-intl/server";
+import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 import { Link } from "@/src/i18n/navigation";
-import { getProcedures } from "@/src/5-entities/procedure/api/procedures";
-import { AUTHOR, ORG, telHref, whatsappHref } from "@/src/6-shared/config";
+import { AUTHOR, ORG, telHref } from "@/src/6-shared/config";
+import { buttonClass } from "@/src/6-shared/ui/button";
 
-const LINK = "inline-flex min-h-9 items-center text-ink no-underline underline-offset-4 hover:underline";
+const LINK = "inline-flex min-h-11 items-center no-underline underline-offset-[5px] hover:underline";
 
-export async function Footer() {
-  const t = await getTranslations("Footer");
-  const nav = await getTranslations("Header");
-  const procedures = await getProcedures();
+export function Footer() {
+  const t = useTranslations("Footer");
+  const nav = useTranslations("Header");
 
   return (
-    <footer className="px-4 pt-8 pb-6 text-[14px] text-ash">
-      <div className="grid gap-8 sm:grid-cols-[2fr_1fr_1fr]">
-        <nav aria-label={nav("procedures")}>
-          <p className="ui-up mb-2 font-medium text-ink">{nav("procedures")}</p>
-          <ul className="grid grid-cols-2 gap-x-6">
-            {procedures.map((procedure) => (
-              <li key={procedure.slug}>
-                <Link href={`/procedure/${procedure.slug}`} className={LINK}>
-                  {procedure.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
+    <footer className="bg-ink px-4 pt-9 pb-5 text-[15px] text-white md:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-x-10 gap-y-6 max-sm:flex-col max-sm:items-start">
+        <Image src="/brand/rea-medika-bela.png" alt="Rea Medika" width={150} height={60} />
+        <nav aria-label={t("nav")} className="flex flex-wrap gap-x-6 gap-y-1">
+          <Link href="/#procedure" className={LINK}>{nav("procedures")}</Link>
+          <Link href="/cenovnik" className={LINK}>{nav("prices")}</Link>
+          <Link href="/#lekari" className={LINK}>{nav("doctors")}</Link>
+          <Link href="/#ordinacije" className={LINK}>{nav("clinics")}</Link>
         </nav>
-        <nav aria-label={t("nav")}>
-          <p className="ui-up mb-2 font-medium text-ink">{t("nav")}</p>
-          <ul>
-            <li><Link href="/cenovnik" className={LINK}>{nav("prices")}</Link></li>
-            <li><Link href="/#lekari" className={LINK}>{nav("doctors")}</Link></li>
-            <li><Link href="/#ordinacije" className={LINK}>{nav("clinics")}</Link></li>
-          </ul>
-        </nav>
-        <div>
-          <p className="ui-up mb-2 font-medium text-ink">{t("contact")}</p>
-          <ul>
-            <li><a href={telHref(ORG.phone)} className={LINK}>{ORG.phone}</a></li>
-            <li><a href={whatsappHref} target="_blank" rel="noopener" className={LINK}>WhatsApp</a></li>
-          </ul>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+          <a href={telHref(ORG.phone)} className={buttonClass("light", "hover:!bg-berry")}>{t("book")}</a>
+          <a href={ORG.instagram} target="_blank" rel="noopener" className={LINK}>Instagram</a>
+          <a href={ORG.facebook} target="_blank" rel="noopener" className={LINK}>Facebook</a>
         </div>
       </div>
-      <p className="mt-8 flex flex-wrap justify-between gap-x-8 gap-y-2 border-t border-line pt-5">
+      <p className="mt-6 flex flex-wrap justify-between gap-x-8 gap-y-1 border-t border-[#333] pt-4 text-[14px] text-[#bdbdbd]">
         <span>{t("copyright", { year: new Date().getFullYear() })}</span>
         <span>
           {t("madeBy")} {AUTHOR}

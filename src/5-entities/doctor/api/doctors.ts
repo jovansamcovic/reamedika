@@ -14,5 +14,5 @@ export const getDoctors = cache(async (): Promise<Doctor[]> => {
   const { default: config } = await import("@payload-config");
   const payload = await getPayload({ config });
   const { docs } = await payload.find({ collection: "doctors", sort: ["order", "id"], pagination: false });
-  return docs.map(({ name, specialty }) => ({ name, specialty }));
+  return docs.map(({ name, specialty, profileUrl }) => ({ name, specialty, profileUrl: profileUrl ?? "" }));
 });

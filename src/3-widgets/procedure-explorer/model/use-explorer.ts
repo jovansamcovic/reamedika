@@ -22,7 +22,7 @@ export function useExplorer(count: number) {
       setActive(index);
       setOption(0);
       setTab((current) => (current === "faq" ? "prices" : current));
-      document.getElementById("izbor")?.scrollIntoView({ block: "start" });
+      document.getElementById("procedure")?.scrollIntoView({ block: "start" });
     },
     /** Klik na tačku na crtežu bira regiju i pokazuje njenu cenu. */
     pickPoint(index: number) {

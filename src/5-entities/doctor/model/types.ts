@@ -1,1 +1,6 @@
-export type Doctor = { name: string; specialty: string };
+export type Doctor = {
+  name: string;
+  specialty: string;
+  /** Adresa biografije; bez nje se link ne prikazuje. */
+  profileUrl: string;
+};

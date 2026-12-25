@@ -16,9 +16,10 @@
   --breakpoint-sm: 641px;
   --breakpoint-md: 901px;
   --breakpoint-lg: 1101px;
+  --breakpoint-xl: 1181px;
 
   /* Visina trake sa imenima procedura; koriste je traka, crtež i skok na izbor. */
-  --spacing-bar: 54px;
+  --spacing-bar: 84px;
 }
 
 /* Laptop sa niskim prozorom: zbijeniji razmaci, da procedura stane u jedan ekran. */
@@ -121,6 +122,20 @@ p {
     color: #fff;
     font-size: 14px;
     line-height: 1;
+  }
+
+  /* Naslov lekara preko cele širine, kao zaglavlje časopisa: glave ga delom prekrivaju. */
+  .ui-masthead {
+    margin: 0 0 0 -0.05em;
+    color: var(--color-berry);
+    font-size: 22.7vw;
+    font-stretch: 125%;
+    font-weight: 560;
+    letter-spacing: -0.055em;
+    line-height: 0.74;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
   }
 
   /* Horizontalni pregled bez vidljive trake za pomeranje. */

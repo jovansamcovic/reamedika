@@ -2,7 +2,18 @@
   "Metadata": {
     "siteName": "Rea Medika",
     "imageAlt": "Rea Medika: Savršene ste takve kakve jeste",
-    "keywords": ["estetska medicina", "botoks", "hijaluronski fileri", "HydraFacial", "Morpheus 8", "Ultherapy", "laserska epilacija", "Beograd", "Novi Sad", "Podgorica"],
+    "keywords": [
+      "estetska medicina",
+      "botoks",
+      "hijaluronski fileri",
+      "HydraFacial",
+      "Morpheus 8",
+      "Ultherapy",
+      "laserska epilacija",
+      "Beograd",
+      "Novi Sad",
+      "Podgorica"
+    ],
     "home": {
       "title": "Rea Medika · Estetska medicina u Beogradu, Novom Sadu i Podgorici",
       "description": "Botoks, fileri, HydraFacial, Morpheus 8, Ultherapy, laserska epilacija i Emsculpt. Cene, trajanje, tok tretmana i česta pitanja za svaku proceduru."
@@ -45,7 +56,6 @@
     "treatmentAlt": "Tretman gornje usne, krupni kadar"
   },
   "Explorer": {
-    "title": "Šta Vas zanima?",
     "allPrices": "Ceo cenovnik",
     "choose": "Izaberite proceduru",
     "info": "Informacije o proceduri",
@@ -78,26 +88,40 @@
     "disclaimer": "Rezultat zavisi od osobe. Da li je tretman za Vas, procenjuje lekar na pregledu."
   },
   "Doctors": {
-    "title": "Lekari od kojih uče i drugi lekari",
-    "text": "Dr Davidović predaje na svetskim kongresima estetske medicine. Tim je u Beogradu organizovao prvi međunarodni kongres u ovoj oblasti.",
-    "imageAlt": "Dvoje lekara Rea Medike tokom tretmana"
+    "title": "Lekari",
+    "text": "Lekari od kojih uče i drugi lekari",
+    "lead": "{name} i tim",
+    "imageAlt": "Doc. dr Kristina Davidović u sredini, oko nje devet lekara Rea Medike",
+    "choose": "Izaberite lekara",
+    "profile": "Biografija"
   },
   "Reassurance": {
     "title": "Ništa ne morate",
     "text": "Lice koje imate nije greška koju treba ispraviti. Ako Vam bora ne smeta, ne smeta ni nama. Ako želite da izgledate odmornije, lekar će Vam reći šta je dovoljno, a šta je previše. I dalje ćete ličiti na sebe.",
-    "cta": "Zakažite razgovor"
+    "cta": "Zakažite razgovor",
+    "exam": "Lekarski pregled je {price} RSD.",
+    "exams": "Lekarski pregled je {price} RSD, specijalistički {specialist} RSD.",
+    "consultation": "Konsultacija za epilaciju je besplatna."
   },
   "Clinics": {
-    "title": "Naše ordinacije",
-    "text": "Dođite u ordinaciju koja Vam je najbliža ili pišite na <link>WhatsApp</link>.",
-    "imageAlt": "Recepcija ordinacije u Novom Sadu"
-  },
-  "Services": {
-    "exam": "Lekarski pregled",
-    "examPrice": "{price} RSD",
-    "examPrices": "{price} RSD, specijalistički {specialist} RSD",
-    "consultation": "Konsultacija za epilaciju",
-    "consultationPrice": "Besplatna"
+    "title": "Ordinacije",
+    "whatsapp": "Pišite na WhatsApp",
+    "route": "Otvorite putanju",
+    "routeTo": "Otvorite putanju do ordinacije {name}, {address}",
+    "maps": "Google mape",
+    "mapLabel": "Mapa: {name}, {address}",
+    "countries": {
+      "RS": "Srbija",
+      "ME": "Crna Gora"
+    },
+    "map": {
+      "zoomIn": "Uvećaj",
+      "zoomOut": "Umanji",
+      "attribution": "Izvori mape",
+      "scrollHelp": "Za uvećanje mape držite Ctrl i pomerajte točkić",
+      "scrollHelpMac": "Za uvećanje mape držite ⌘ i pomerajte točkić",
+      "touchHelp": "Mapa se pomera sa dva prsta"
+    }
   },
   "Cenovnik": {
     "title": "Cenovnik",
@@ -110,7 +134,7 @@
   },
   "Footer": {
     "nav": "Stranice",
-    "contact": "Kontakt",
+    "book": "Zakažite pregled",
     "copyright": "© {year} Poliklinika Rea Medika",
     "madeBy": "Sajt izradio:"
   },
