@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import type { Ref } from "react";
 
 import { Link } from "@/src/i18n/navigation";
 import type { Procedure } from "@/src/5-entities/procedure";
@@ -16,13 +17,14 @@ type Props = {
   procedure: Procedure;
   option: number;
   tab: Tab;
+  detailsRef: Ref<HTMLDivElement>;
   nextName: string;
   onOption: (index: number) => void;
   onTab: (tab: Tab) => void;
   onNext: () => void;
 };
 
-export function ProcedurePanel({ procedure, option, tab, nextName, onOption, onTab, onNext }: Props) {
+export function ProcedurePanel({ procedure, option, tab, detailsRef, nextName, onOption, onTab, onNext }: Props) {
   const t = useTranslations("Explorer");
 
   return (
@@ -31,7 +33,7 @@ export function ProcedurePanel({ procedure, option, tab, nextName, onOption, onT
       <p className="mt-2.5 max-w-[36em]">{procedure.lead}</p>
       <ProcedureFacts procedure={procedure} />
 
-      <div role="group" aria-label={t("info")} className="mt-5 mb-3 grid grid-cols-3 gap-1.5 short:mt-3 short:mb-2.5">
+      <div ref={detailsRef} role="group" aria-label={t("info")} className="mt-5 scroll-mt-[calc(var(--spacing-bar)+12px)] mb-3 grid grid-cols-3 gap-1.5 short:mt-3 short:mb-2.5">
         {TABS.map((name) => (
           <button
             key={name}

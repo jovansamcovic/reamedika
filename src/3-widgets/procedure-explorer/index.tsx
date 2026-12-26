@@ -21,6 +21,7 @@ export function ProcedureExplorer({ procedures }: { procedures: Procedure[] }) {
           procedure={procedure}
           option={explorer.option}
           tab={explorer.tab}
+          detailsRef={explorer.details}
           nextName={procedures[explorer.next].shortName}
           onOption={explorer.setOption}
           onTab={explorer.setTab}
