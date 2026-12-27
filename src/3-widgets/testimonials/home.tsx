@@ -16,7 +16,7 @@ export function TestimonialsHome() {
   const person = TESTIMONIALS[active];
 
   return (
-    <section aria-labelledby="poznati-naslov" className="bg-berry text-white md:grid md:min-h-[min(100vh,900px)] md:grid-cols-[minmax(0,1fr)_minmax(0,41.6vw)]">
+    <section aria-labelledby="poznati-naslov" className="bg-berry text-white md:grid md:grid-cols-[minmax(0,1fr)_min(41.6vw,680px)]">
       <div className="flex items-center justify-between px-4 pt-3.5 pb-3 md:hidden">
         <h2 className="ui-up font-medium">{t("title")}</h2>
         <Link href="/vasi-utisci" className="inline-flex min-h-11 items-center underline underline-offset-[6px]">
@@ -26,7 +26,7 @@ export function TestimonialsHome() {
       <ul className="ui-scroll flex snap-x snap-mandatory scroll-pl-4 gap-3 px-4 pb-6 md:hidden">
         {TESTIMONIALS.map((item, index) => (
           <li key={item.name} className="w-[80vw] max-w-[360px] flex-none snap-start">
-            <Portrait person={item} index={index} sizes="(max-width: 450px) 80vw, 360px" className="aspect-[3/4] text-ink" />
+            <Portrait person={item} index={index} sizes="(max-width: 450px) 80vw, 360px" className="aspect-square text-ink" />
             <h3 className="ui-title mt-4 text-[27px] text-butter">{item.name}</h3>
             <p className="mt-1 text-[15px]">{item.role}</p>
             <p className="mt-2.5 text-[17px] leading-[1.4]">{item.summary}</p>
@@ -53,20 +53,20 @@ export function TestimonialsHome() {
             ))}
           </div>
         </div>
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
-          {/* Najduži utisak određuje visinu, da se sekcija ne pomera pri izboru. */}
-          <div key={person.name} aria-live="polite" className="rise min-h-[142px] max-w-[470px] flex-[1_1_300px]">
-            <p className="text-[19px] leading-[1.35] lg:text-[21px]">{person.summary}</p>
-            <p className="mt-3">
-              {person.name}, {person.role}
-            </p>
-          </div>
-          <ButtonLink href="/vasi-utisci" variant="light">
-            {t("all")}
-          </ButtonLink>
+        <ButtonLink href="/vasi-utisci" variant="light" className="self-start">
+          {t("all")}
+        </ButtonLink>
+      </div>
+      <div key={person.name} className="fade max-md:hidden">
+        <Portrait person={person} index={active} sizes="(min-width: 1640px) 680px, 42vw" className="aspect-square text-ink" />
+        {/* Najduži utisak određuje visinu, da se sekcija ne pomera pri izboru. */}
+        <div aria-live="polite" className="min-h-[226px] px-6 pt-6 pb-8">
+          <p className="text-[19px] leading-[1.35] lg:text-[21px]">{person.summary}</p>
+          <p className="mt-3">
+            {person.name}, {person.role}
+          </p>
         </div>
       </div>
-      <Portrait key={person.name} person={person} index={active} sizes="42vw" className="fade text-ink max-md:hidden" />
     </section>
   );
 }

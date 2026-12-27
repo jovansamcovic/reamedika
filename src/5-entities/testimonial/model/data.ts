@@ -4,7 +4,7 @@ export type Testimonial = {
   summary: string;
   /** Silueta koja stoji dok nema fotografije. */
   figure: "woman" | "man";
-  /** Uspravna fotografija 3:4, na primer "/photos/poznati/ime-prezime.webp". Samo uz saglasnost osobe. */
+  /** Kvadratna fotografija, bar 1200 px, na primer "/photos/poznati/ime-prezime.webp". Samo uz saglasnost osobe. */
   photo?: string;
 };
 
@@ -13,11 +13,11 @@ export type Testimonial = {
  * Ako klinika želi pune izjave, uneti ih od reči do reči i tek tada staviti navodnike.
  */
 export const TESTIMONIALS: Testimonial[] = [
-  { name: "Milan Marić", role: "glumac", figure: "man", summary: "Smatra da je najvažnije biti zadovoljan svojim izgledom, bez obzira na trendove. Ako nešto ipak želite da promenite, savetuje da to bude sa ljudima koji imaju znanje i iskustvo." },
-  { name: "Anastasija Ražnatović", role: "pevačica", figure: "woman", summary: "Nega kože joj je među prvim prioritetima, zbog zdravlja i zbog posla. „Samo mic“ u Rei zove svojom tajnom prirodnog izgleda." },
-  { name: "Ana Nikolić", role: "pevačica", figure: "woman", summary: "Zahvaljuje dr Kristini Davidović i klinici i kaže da zbog njih izgleda kao da joj je osamnaest." },
-  { name: "Katarina Kolozeus", role: "voditeljka", figure: "woman", summary: "Opisuje opuštenu atmosferu u kojoj nema utisak da je kod doktora, i tim koji pazi da se sa korekcijama ne pretera." },
-  { name: "Ljuba Perućica", role: "pevač", figure: "man", summary: "Misli da je svako lep na svoj način i da uz iskusnog lekara i mala promena ume da vrati osmeh." },
-  { name: "Katarina Živković", role: "pevačica", figure: "woman", summary: "Došla je po preporuci prijatelja, a posle prvog tretmana odlučila da nega lica i tela ostane u rukama ovog tima." },
-  { name: "Dragica Zlatić", role: "pevačica", figure: "woman", summary: "Izdvaja ljubazno osoblje, higijenu i kvalitet usluge. Posle tretmana joj je koža bila sveža i nahranjena." },
+  { name: "Milan Marić", photo: "/photos/poznati/milan-maric.webp", role: "glumac", figure: "man", summary: "Smatra da je najvažnije biti zadovoljan svojim izgledom, bez obzira na trendove. Ako nešto ipak želite da promenite, savetuje da to bude sa ljudima koji imaju znanje i iskustvo." },
+  { name: "Anastasija Ražnatović", photo: "/photos/poznati/anastasija-raznatovic.webp", role: "pevačica", figure: "woman", summary: "Nega kože joj je među prvim prioritetima, zbog zdravlja i zbog posla. „Samo mic“ u Rei zove svojom tajnom prirodnog izgleda." },
+  { name: "Ana Nikolić", photo: "/photos/poznati/ana-nikolic.webp", role: "pevačica", figure: "woman", summary: "Zahvaljuje dr Kristini Davidović i klinici i kaže da zbog njih izgleda kao da joj je osamnaest." },
+  { name: "Katarina Kolozeus", photo: "/photos/poznati/katarina-kolozeus.webp", role: "voditeljka", figure: "woman", summary: "Opisuje opuštenu atmosferu u kojoj nema utisak da je kod doktora, i tim koji pazi da se sa korekcijama ne pretera." },
+  { name: "Ljuba Perućica", photo: "/photos/poznati/ljuba-perucica.webp", role: "pevač", figure: "man", summary: "Misli da je svako lep na svoj način i da uz iskusnog lekara i mala promena ume da vrati osmeh." },
+  { name: "Katarina Živković", photo: "/photos/poznati/katarina-zivkovic.webp", role: "pevačica", figure: "woman", summary: "Došla je po preporuci prijatelja, a posle prvog tretmana odlučila da nega lica i tela ostane u rukama ovog tima." },
+  { name: "Dragica Zlatić", photo: "/photos/poznati/dragica-zlatic.webp", role: "pevačica", figure: "woman", summary: "Izdvaja ljubazno osoblje, higijenu i kvalitet usluge. Posle tretmana joj je koža bila sveža i nahranjena." },
 ];
