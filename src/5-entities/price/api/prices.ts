@@ -14,5 +14,5 @@ export const getPriceGroups = cache(async (): Promise<PriceGroup[]> => {
   const { default: config } = await import("@payload-config");
   const payload = await getPayload({ config });
   const { docs } = await payload.find({ collection: "price-groups", sort: ["order", "id"], pagination: false });
-  return docs.map(({ title, items }) => ({ title, items: items.map(({ label, price }) => ({ label, price })) }));
+  return docs.map(({ title, note, items }) => ({ title, note: note ?? "", items: items.map(({ label, price }) => ({ label, price })) }));
 });

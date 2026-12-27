@@ -2,7 +2,8 @@ import type { ProcedureContent } from "./types";
 
 /**
  * Početni sadržaj procedura, preuzet sa reamedika.rs (25. 12. 2026).
- * Ko izvodi tretman (`performedBy`, `performedText`) na starom sajtu ne piše: potvrditi sa klinikom.
+ * Ko izvodi tretman na starom sajtu piše samo za botoks (lekari specijalisti) i kapke (hirurg); ostalo potvrditi sa klinikom.
+ * `emergency` i lekove protiv zgrušavanja kod kapaka napisao je autor sajta: lekar treba da ih odobri.
  * Ulazi u bazu kroz `npm run seed`. Dok baza nije podešena, sajt čita direktno odavde.
  */
 export const PROCEDURES: ProcedureContent[] = [
@@ -12,10 +13,11 @@ export const PROCEDURES: ProcedureContent[] = [
     shortName: "Botoks",
     concern: "Bore",
     icon: "lice",
+    kind: "doctor",
     lead: "Opušta mišiće koji prave bore, a mimika ostaje Vaša.",
     duration: "15 do 20 minuta",
     performedBy: "lekar",
-    performedText: "Botoks radi lekar. Prvo gleda Vašu mimiku i simetriju lica, a posle dve nedelje dolazite na kontrolu.",
+    performedText: "Botoks rade isključivo lekari specijalisti. Lekar prvo gleda Vašu mimiku i simetriju lica, a posle dve nedelje dolazite na kontrolu.",
     resultSummary: "Rezultat za 3 do 5 dana",
     options: [
       { label: "Čelo", price: "18.000", note: "Cena je po regiji." },
@@ -42,6 +44,26 @@ export const PROCEDURES: ProcedureContent[] = [
       { when: "Za 10 do 14 dana", text: "Pun efekat, uz kontrolu kod lekara." },
       { when: "Posle 4 do 6 meseci", text: "Efekat slabi, vreme je za novi dolazak." },
     ],
+    suitable: [
+      "Smetaju Vam bore koje se vide kada se mrštite ili smejete",
+      "Stežete vilicu ili škripite zubima u snu",
+      "Pojačano se znojite",
+      "Dolazite prvi put i hoćete najmanju dozu",
+    ],
+    unsuitable: [
+      "Trudni ste ili dojite",
+      "Imate infekciju ili upalu na mestu uboda",
+      "Imate mijasteniju gravis ili drugo neuromišićno oboljenje",
+      "Osetljivi ste na neki sastojak preparata",
+    ],
+    aftercare: [
+      { when: "4 sata", text: "Ne ležite. Držite glavu uspravno." },
+      { when: "1 dan", text: "Bez treninga i alkohola." },
+      { when: "2 dana", text: "Ne trljajte i ne masirajte mesta uboda." },
+      { when: "4 dana", text: "Bez saune, solarijuma i masaže lica." },
+      { when: "2 nedelje", text: "Vidi se pun efekat. Dolazite na kontrolu." },
+    ],
+    emergency: "Otežano gutate, govorite ili dišete: pozovite hitnu pomoć, 194 (u Crnoj Gori 124).\nSpušten kapak, jak bol ili otok: pozovite ordinaciju.",
     faq: [
       {
         question: "Da li lice izgleda „zaleđeno“?",
@@ -60,6 +82,7 @@ export const PROCEDURES: ProcedureContent[] = [
     shortName: "Fileri",
     concern: "Usne i volumen",
     icon: "usne",
+    kind: "doctor",
     lead: "Vraćaju volumen i crtaju konturu usana, jagodica i brade. Količinu određuje lekar, a cena zavisi od nje.",
     duration: "oko 15 minuta",
     performedBy: "lekar",
@@ -89,6 +112,18 @@ export const PROCEDURES: ProcedureContent[] = [
       { when: "Za 10 do 15 dana", text: "Fina korekcija, ako je potrebna." },
       { when: "Do 12 meseci", text: "Toliko rezultat traje." },
     ],
+    suitable: [],
+    unsuitable: [
+      "Imate infekciju kože",
+      "Imate upalu koja dugo traje",
+    ],
+    aftercare: [
+      { when: "12 sati", text: "Bez šminke i treninga. Ne dirajte lice." },
+      { when: "Par dana", text: "Otok se povlači. Do tada bez sunca, solarijuma i jake hladnoće." },
+      { when: "2 nedelje", text: "Fina korekcija, ako je potrebna." },
+      { when: "12 meseci", text: "Toliko rezultat može da traje." },
+    ],
+    emergency: "",
     faq: [
       {
         question: "Da li boli?",
@@ -107,6 +142,7 @@ export const PROCEDURES: ProcedureContent[] = [
     shortName: "HydraFacial",
     concern: "Umoran ten",
     icon: "kap",
+    kind: "team",
     lead: "Dubinsko čišćenje i hidratacija u jednom prolazu. Razlika između protokola je u broju faza.",
     duration: "25 do 45 minuta",
     performedBy: "tim poliklinike",
@@ -134,6 +170,10 @@ export const PROCEDURES: ProcedureContent[] = [
       { when: "Istog dana", text: "Koža je čistija i rezultat se vidi." },
       { when: "Za mesec dana", text: "Preporučeni sledeći tretman." },
     ],
+    suitable: [],
+    unsuitable: [],
+    aftercare: [],
+    emergency: "",
     faq: [
       {
         question: "Koji protokol da izaberem?",
@@ -152,6 +192,7 @@ export const PROCEDURES: ProcedureContent[] = [
     shortName: "Morpheus 8",
     concern: "Ožiljci i tekstura",
     icon: "mikro",
+    kind: "team",
     lead: "Mikroigle nose radiotalase u dublje slojeve kože i pokreću stvaranje novog kolagena i elastina.",
     duration: "obično 3 tretmana",
     performedBy: "tim poliklinike",
@@ -182,6 +223,10 @@ export const PROCEDURES: ProcedureContent[] = [
       { when: "Za 3 do 6 meseci", text: "Rezultat je najvidljiviji." },
       { when: "Za 18 meseci do 2 godine", text: "Tretman održavanja." },
     ],
+    suitable: [],
+    unsuitable: [],
+    aftercare: [],
+    emergency: "",
     faq: [
       { question: "Koliko tretmana mi treba?", answer: "Obično tri, na razmaku od 4 do 6 nedelja." },
       { question: "Kada mogu da se našminkam?", answer: "Posle 1 do 2 dana, kada se povuče blago crvenilo." },
@@ -197,6 +242,7 @@ export const PROCEDURES: ProcedureContent[] = [
     shortName: "Ultherapy",
     concern: "Opuštena koža",
     icon: "fokus",
+    kind: "doctor",
     lead: "Fokusirani ultrazvuk zateže kožu iznutra. Površina ostaje netaknuta, a lekar na ekranu prati svaki sloj.",
     duration: "bez oporavka",
     performedBy: "lekar",
@@ -223,6 +269,10 @@ export const PROCEDURES: ProcedureContent[] = [
       { when: "Postepeno", text: "Kolagen se obnavlja i koža se zateže." },
       { when: "Godinu dana ili duže", text: "Toliko rezultat traje." },
     ],
+    suitable: [],
+    unsuitable: [],
+    aftercare: [],
+    emergency: "",
     faq: [
       {
         question: "Zašto je raspon cene veliki?",
@@ -241,6 +291,7 @@ export const PROCEDURES: ProcedureContent[] = [
     shortName: "Epilacija",
     concern: "Dlačice",
     icon: "dlaka",
+    kind: "team",
     lead: "Alma Soprano Titanium spaja tri talasne dužine i neprekidno hladi kožu. Cene su za žene, po tretmanu.",
     duration: "na 6 do 8 nedelja",
     performedBy: "tim poliklinike",
@@ -270,6 +321,15 @@ export const PROCEDURES: ProcedureContent[] = [
       { when: "Za 4 do 6 nedelja", text: "Sledeći tretman za lice." },
       { when: "Za 6 do 8 nedelja", text: "Sledeći tretman za telo." },
     ],
+    suitable: [],
+    unsuitable: [
+      "Trudni ste, dojite ili se spremate za VTO",
+      "Imate malignu bolest ili epilepsiju",
+      "Imate herpes ili oštećenu kožu",
+      "Uzimate lekove koji pojačavaju osetljivost na svetlost",
+    ],
+    aftercare: [],
+    emergency: "",
     faq: [
       {
         question: "Kako da se pripremim?",
@@ -288,6 +348,7 @@ export const PROCEDURES: ProcedureContent[] = [
     shortName: "Emsculpt Neo",
     concern: "Mišići",
     icon: "coil",
+    kind: "team",
     lead: "Elektromagnetni talasi izazivaju do 20.000 kontrakcija mišića, a radiotalasi istovremeno deluju na masno tkivo.",
     duration: "30 minuta",
     performedBy: "tim poliklinike",
@@ -318,6 +379,10 @@ export const PROCEDURES: ProcedureContent[] = [
       { when: "Posle četiri tretmana", text: "Ciklus za jednu regiju je završen." },
       { when: "Još četiri nedelje", text: "Odmor pre novog ciklusa." },
     ],
+    suitable: [],
+    unsuitable: [],
+    aftercare: [],
+    emergency: "",
     faq: [
       { question: "Kakav je osećaj?", answer: "Snažan rad mišića i toplota, bez bola." },
       {
@@ -328,6 +393,63 @@ export const PROCEDURES: ProcedureContent[] = [
         question: "Kako da se pripremim?",
         answer: "Popijte dva litra vode dan ranije i litar i po na dan tretmana.",
       },
+    ],
+  },
+  {
+    slug: "operacija-kapaka",
+    name: "Operacija kapaka",
+    shortName: "Kapci",
+    concern: "Višak kože, kesice",
+    icon: "oko",
+    kind: "surgery",
+    lead: "Uklanja višak kože i kesice. Oblik oka ostaje Vaš.",
+    duration: "45 do 90 minuta",
+    performedBy: "hirurg",
+    performedText: "Operaciju rade specijalisti plastične hirurgije, na Voždovcu. Informativni razgovor je moguć i u TC Galerija i u Novom Sadu.",
+    resultSummary: "Rezultat za 2 do 3 meseca",
+    options: [
+      { label: "Gornji kapci", price: "84.000", note: "" },
+      { label: "Donji kapci", price: "156.000", note: "" },
+    ],
+    facts: [
+      { icon: "sat", label: "Trajanje", value: "Gornji oko 45, donji oko 90 minuta" },
+      { icon: "igla", label: "Anestezija", value: "Lokalna" },
+      { icon: "odmor", label: "Oporavak", value: "Idete kući istog dana" },
+      { icon: "kontrola", label: "Rezultat traje", value: "Obično deset i više godina" },
+    ],
+    steps: [
+      { icon: "pregled", title: "Pregled kod hirurga", text: "Na Voždovcu. Lekar meri višak kože dok sedite." },
+      { icon: "kontrola", title: "Analize", text: "Osnovne analize krvi i zgrušavanje. Lekar kaže šta da pauzirate 7 do 10 dana ranije." },
+      { icon: "igla", title: "Operacija", text: "Rez je u pregibu kapka ili tik ispod trepavica." },
+      { icon: "odmor", title: "Kontrola", text: "Sedmog dana, kada se vade konci." },
+    ],
+    timeline: [
+      { when: "Za 7 dana", text: "Vade se konci i povlači se najveći deo otoka." },
+      { when: "Za 2 do 3 meseca", text: "Vidi se konačan rezultat." },
+    ],
+    suitable: [
+      "Koža gornjeg kapka prelazi preko trepavica",
+      "Kapak Vam sužava vid sa strane",
+      "Imate kesice ispod očiju koje ne prolaze",
+      "Levi i desni kapak se vidno razlikuju",
+    ],
+    unsuitable: [
+      "Imate suvo oko ili povišen očni pritisak",
+      "Imate bolest štitaste žlezde",
+      "Pijete aspirin, ibuprofen ili suplemente",
+      "Uzimate lekove protiv zgrušavanja krvi",
+    ],
+    aftercare: [
+      { when: "2 dana", text: "Mirujte sa podignutim uzglavljem. Hladne obloge, malo ekrana." },
+      { when: "7 dana", text: "Vade se konci. Povlači se najveći deo otoka." },
+      { when: "10 dana", text: "Možete da se šminkate i nosite sočiva." },
+      { when: "3 nedelje", text: "Vraćate se težim treninzima, uz naočare za sunce." },
+      { when: "3 meseca", text: "Vidi se konačan rezultat." },
+    ],
+    emergency: "Slabije vidite, oko jako boli ili krvarenje ne staje: odmah pozovite ordinaciju, a ako se ne javi, idite u hitnu službu.",
+    faq: [
+      { question: "Da li operacija utiče na vid?", answer: "Hirurg ne dodiruje očnu jabučicu. Kada se ukloni višak kože sa gornjeg kapka, vidno polje sa strane je šire." },
+      { question: "Da li ostaje ožiljak?", answer: "Rez je u prirodnom pregibu kapka, pa se uz otvorene oči ne vidi. Kod donjih kapaka je odmah ispod trepavica ili sa unutrašnje strane." },
     ],
   },
 ];

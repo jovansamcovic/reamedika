@@ -57,6 +57,10 @@
     "blog": {
       "title": "Blog",
       "description": "Tekstovi o botoksu, filerima, nezi kože, laserskoj epilaciji i hirurgiji."
+    },
+    "zakazivanje": {
+      "title": "Zakažite pregled",
+      "description": "Izaberite šta Vas zanima, ordinaciju i vreme. Odmah vidite cenu pregleda, kako teče i šta da javite pre dolaska."
     }
   },
   "Common": {
@@ -98,7 +102,7 @@
   },
   "Hero": {
     "title": "Savršene ste takve kakve jeste",
-    "text": "A ako poželite još mic, tu smo.",
+    "text": "A ako poželite još mic, tu su lekari.",
     "cta": "Pogledajte procedure",
     "faceAlt": "Žena sa rukama uz lice gleda pravo u Vas",
     "treatmentAlt": "Tretman gornje usne, krupni kadar"
@@ -110,9 +114,9 @@
     "performedBy": "Radi {who}",
     "tabs": {
       "prices": "Cene",
-      "facts": "Trajanje",
       "steps": "Kako se radi",
       "team": "Ko radi",
+      "unsuitable": "Kome ne odgovara",
       "result": "Rezultat",
       "faq": "Pitanja"
     },
@@ -120,25 +124,44 @@
     "selected": "Izabrano",
     "meetDoctors": "Upoznajte lekare",
     "book": "Zakažite pregled",
-    "more": "Više o proceduri",
+    "more": "Cela stranica procedure",
     "next": "Sledeće: {name}",
     "hint": "Kliknite na tačku na licu",
     "before": "Pre",
-    "after": "Posle"
+    "after": "Posle",
+    "unsuitableNote": "Recite lekaru za trudnoću, bolesti i lekove koje uzimate. Ako tretman nije za Vas, reći će Vam to na pregledu."
   },
   "Procedure": {
-    "facts": "Trajanje i oporavak",
+    "choose": "Izaberite regiju ili količinu",
+    "performedBy": "Radi {who}",
+    "suitable": "Dolazite ako",
+    "unsuitable": "Ne radimo ako",
+    "tell": "Javite pre pregleda",
+    "unsuitableNote": "Recite lekaru i koje lekove uzimate i od čega se lečite.",
+    "tellNote": "Lekar tada menja plan ili pripremu. Nijedan lek ne prekidajte sami.",
     "steps": "Kako se radi",
     "result": "Kada se vidi rezultat",
+    "aftercare": "Posle tretmana",
+    "recovery": "Oporavak po danima",
+    "emergency": "Zovite odmah",
     "faq": "Česta pitanja",
+    "doctors": "Rade lekari",
+    "surgeons": "Rade hirurzi",
     "team": "Ko radi",
+    "bookTitle": "Prvo razgovor",
+    "bookText": "Specijalistički pregled je {price} RSD. Posle njega ne morate ništa.",
+    "bookTextShort": "Posle pregleda ne morate ništa.",
     "others": "Ostale procedure",
     "disclaimer": "Rezultat zavisi od osobe. Da li je tretman za Vas, procenjuje lekar na pregledu."
   },
   "Doctors": {
     "title": "Lekari",
     "imageAlt": "Doc. dr Kristina Davidović u sredini, oko nje devet lekara Rea Medike",
-    "profile": "Biografija"
+    "profile": "Biografija",
+    "homeTitle": "Lekar odlučuje zajedno sa Vama",
+    "homeText": "Pre svakog tretmana prvo sledi pregled. Ovo su naši specijalisti.",
+    "residents": "Na specijalizaciji:",
+    "all": "Ceo tim"
   },
   "Reassurance": {
     "title": "Ništa ne morate",
@@ -172,10 +195,12 @@
     "title": "Cenovnik",
     "search": "Pronađite proceduru ili regiju",
     "placeholder": "Na primer: podočnjaci",
-    "categories": "Kategorije",
-    "results": "Rezultati za „{query}“",
     "empty": "Nema takve stavke. Probajte kraći pojam ili pozovite <phone></phone>.",
-    "note": "Sve cene su u dinarima. Kod raspona, tačan iznos određuje lekar na pregledu."
+    "note": "Sve cene su u dinarima. Kod raspona, tačan iznos određuje lekar na pregledu.",
+    "from": "od {price}",
+    "found": "{count, plural, =0 {Nema rezultata} one {# grupa} few {# grupe} other {# grupa}}",
+    "about": "{name}: sve o proceduri",
+    "book": "Zakažite pregled"
   },
   "Footer": {
     "nav": "Stranice",
@@ -288,8 +313,7 @@
     "lead": "Najbrže je telefonom ili preko WhatsApp-a. Birajte ordinaciju koja Vam je bliža."
   },
   "Testimonials": {
-    "title": "Poznati o nama",
-    "choose": "Izaberite osobu",
+    "choose": "Izaberite utisak",
     "all": "Svi utisci",
     "pageTitle": "Vaši utisci",
     "lead": "Šta kažu oni koji su bili kod nas."
@@ -321,5 +345,84 @@
     "call": "Radije biste telefonom? {phone}",
     "questionMessage": "Zdravo, ja sam {name}. Imam pitanje: {message}",
     "reviewMessage": "Zdravo, ja sam {name}. Moj utisak ({rating}/5): {message}"
+  },
+  "Booking": {
+    "title": "Zakažite pregled",
+    "what": "Šta Vas zanima?",
+    "where": "Gde Vam odgovara?",
+    "when": "Kada?",
+    "day": "Dan",
+    "part": "Deo dana",
+    "summary": "Vaš pregled",
+    "topics": {
+      "face": {
+        "title": "Lice i koža",
+        "text": "Botoks, fileri, HydraFacial, zatezanje",
+        "exam": "Pregled za lice i kožu",
+        "flow": "Lekar gleda lice, kaže šta je dovoljno i koliko košta. Tretman birate posle toga.",
+        "prepare": "Javite ako ste trudni ili dojite, imate infekciju kože ili uzimate lekove."
+      },
+      "body": {
+        "title": "Epilacija i telo",
+        "text": "Laserska epilacija, Emsculpt Neo",
+        "exam": "Konsultacija za telo",
+        "flow": "Dogovarate regije, broj tretmana i razmak između njih.",
+        "prepare": "Za epilaciju 3 do 4 nedelje ne čupajte dlačice. Dođite obrijani, bez kreme. Javite ako ste trudni ili uzimate lekove."
+      },
+      "surgery": {
+        "title": "Hirurgija",
+        "text": "Kapci, nos, uši, grudi, stomak",
+        "exam": "Pregled kod hirurga",
+        "flow": "Prvo pregled i razgovor o rizicima. Analize i datum operacije idu tek posle toga.",
+        "prepare": "Ponesite ranije nalaze i spisak lekova. Ništa ne prekidajte sami."
+      },
+      "unsure": {
+        "title": "Ne znam još",
+        "text": "Recite šta Vam smeta",
+        "exam": "Razgovor sa lekarom",
+        "flow": "Kažete šta Vam smeta, lekar predlaže. Nekad je dovoljno ništa.",
+        "prepare": "Javite ako ste trudni ili dojite i koje lekove uzimate."
+      },
+      "talk": {
+        "exam": "Razgovor o hirurgiji",
+        "flow": "Dobijate osnovne informacije. Pregled kod hirurga i operacija su na Voždovcu."
+      }
+    },
+    "surgery": {
+      "full": "Pregled kod hirurga i operacije",
+      "talk": "Informativni razgovor",
+      "ask": "Pitajte telefonom za hirurga"
+    },
+    "days": {
+      "asap": "Što pre",
+      "weekday": "Radnim danom",
+      "saturday": "Subotom",
+      "sunday": "Nedeljom"
+    },
+    "parts": {
+      "morning": "Pre podne",
+      "afternoon": "Popodne",
+      "evening": "Uveče"
+    },
+    "priceTitle": "Cena",
+    "flowTitle": "Kako teče",
+    "prepareTitle": "Pre dolaska",
+    "price": {
+      "exam": "Lekarski pregled je {exam} RSD.",
+      "specialist": "Specijalistički pregled je {specialist} RSD.",
+      "preoperative": "Ako se odlučite za operaciju, preoperativni je {preoperative} RSD.",
+      "hairRemoval": "Za epilaciju je besplatno.",
+      "other": "Lekarski pregled za ostalo je {exam} RSD.",
+      "talk": "Cenu informativnog razgovora pitajte pri zakazivanju.",
+      "surgeon": "Pregled kod hirurga je {specialist} RSD.",
+      "phone": "Cenu za ovu ordinaciju pitajte telefonom."
+    },
+    "call": "Pozovite {phone}",
+    "whatsapp": "Pošaljite na WhatsApp",
+    "orCall": "Ili pozovite {phone}",
+    "orWhatsapp": "Ili pošaljite na WhatsApp",
+    "message": "Dobar dan, želim da zakažem: {what}. Ordinacija: {clinic}. Odgovara mi: {when}.",
+    "confirm": "Termin važi kada ga ordinacija potvrdi. Na WhatsApp ne šaljite nalaze ni fotografije.",
+    "urgent": "Imate tegobe posle tretmana? Ne zakazujte, <phone>pozovite odmah</phone>."
   }
 }

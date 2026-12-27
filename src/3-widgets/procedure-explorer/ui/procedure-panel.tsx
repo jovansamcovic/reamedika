@@ -3,14 +3,13 @@ import type { Ref } from "react";
 
 import { Link } from "@/src/i18n/navigation";
 import type { Procedure } from "@/src/5-entities/procedure";
-import { ORG, telHref } from "@/src/6-shared/config";
-import { buttonClass } from "@/src/6-shared/ui/button";
+import { ButtonLink } from "@/src/6-shared/ui/button";
 
 import { TABS, type Tab } from "../model/tabs";
 import { ProcedureFacts } from "./procedure-facts";
 import { TabContent } from "./tab-content";
 
-export const PANEL_CLASS =
+const PANEL_CLASS =
   "min-w-0 bg-mist px-4 pt-[26px] pb-8 sm:px-[clamp(18px,4.2vw,60px)] sm:pt-[clamp(24px,5vh,52px)] short:pt-5";
 
 type Props = {
@@ -33,7 +32,7 @@ export function ProcedurePanel({ procedure, option, tab, detailsRef, nextName, o
       <p className="mt-2.5 max-w-[36em]">{procedure.lead}</p>
       <ProcedureFacts procedure={procedure} />
 
-      <div ref={detailsRef} role="group" aria-label={t("info")} className="mt-5 scroll-mt-[calc(var(--spacing-bar)+12px)] mb-3 grid grid-cols-3 gap-1.5 short:mt-3 short:mb-2.5">
+      <div ref={detailsRef} role="group" aria-label={t("info")} className="mt-5 scroll-mt-[calc(var(--spacing-bar)+12px)] mb-3 grid grid-cols-2 gap-1.5 md:grid-cols-3 short:mt-3 short:mb-2.5">
         {TABS.map((name) => (
           <button
             key={name}
@@ -52,9 +51,9 @@ export function ProcedurePanel({ procedure, option, tab, detailsRef, nextName, o
       </div>
 
       <div className="mt-[18px] flex flex-wrap items-center gap-x-[22px] gap-y-1.5 short:mt-2.5">
-        <a href={telHref(ORG.phone)} className={buttonClass("dark", "max-sm:min-h-[50px] max-sm:w-full")}>
+        <ButtonLink href="/zakazivanje" className="max-sm:min-h-[50px] max-sm:w-full">
           {t("book")}
-        </a>
+        </ButtonLink>
         <Link href={`/procedure/${procedure.slug}`} className="ui-link">
           {t("more")}
         </Link>

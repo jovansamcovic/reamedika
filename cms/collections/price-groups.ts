@@ -17,6 +17,7 @@ export const PriceGroups: CollectionConfig = {
   hooks: { afterChange: [revalidateAfterChange], afterDelete: [revalidateAfterDelete] },
   fields: [
     { name: "title", label: "Naziv grupe", type: "text", required: true },
+    { name: "note", label: "Napomena", type: "textarea", admin: { description: "Rečenica uz cene, npr. Cena je po regiji." } },
     {
       name: "items",
       label: "Stavke",

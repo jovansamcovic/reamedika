@@ -7,6 +7,7 @@ import { EmsculptDrawing } from "./emsculpt";
 import { EpilacijaDrawing } from "./epilacija";
 import { FileriDrawing } from "./fileri";
 import { HydraFacialDrawing } from "./hydrafacial";
+import { KapciDrawing } from "./kapci";
 import { MorpheusDrawing } from "./morpheus";
 import type { DrawingProps } from "./types";
 import { UltherapyDrawing } from "./ultherapy";
@@ -20,6 +21,7 @@ const DRAWINGS: Record<string, ComponentType<DrawingProps>> = {
   "ultherapy-prime": UltherapyDrawing,
   "laserska-epilacija": EpilacijaDrawing,
   "emsculpt-neo": EmsculptDrawing,
+  "operacija-kapaka": KapciDrawing,
 };
 
 /** Procedure čiji crtež ima tačke za klik. */

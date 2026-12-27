@@ -16,6 +16,7 @@ const OLD_ROUTES: [string, string][] = [
   ["/usluge/ultherapy-prime", "/procedure/ultherapy-prime/"],
   ["/usluge/laserska-epilacija", "/procedure/laserska-epilacija/"],
   ["/usluge/emsculpt-neo-laser", "/procedure/emsculpt-neo/"],
+  ["/usluge/blefaroplastika", "/procedure/operacija-kapaka/"],
   ["/reamedika-blog", "/blog/"],
   ["/edukacije/:kurs", "/edukacije/"],
 ];

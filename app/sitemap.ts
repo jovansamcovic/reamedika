@@ -12,6 +12,7 @@ export const revalidate = 3600;
 const PAGES: Page[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/cenovnik/", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/zakazivanje/", priority: 0.9, changeFrequency: "monthly" },
   { path: "/usluge/", priority: 0.9, changeFrequency: "monthly" },
   { path: "/o-nama/", priority: 0.7, changeFrequency: "monthly" },
   { path: "/kontakt/", priority: 0.7, changeFrequency: "monthly" },

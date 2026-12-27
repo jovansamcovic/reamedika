@@ -1,3 +1,3 @@
-export const TABS = ["prices", "facts", "steps", "team", "result", "faq"] as const;
+export const TABS = ["prices", "steps", "team", "unsuitable", "result", "faq"] as const;
 
 export type Tab = (typeof TABS)[number];
