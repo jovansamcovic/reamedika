@@ -5,6 +5,7 @@ import { Link } from "@/src/i18n/navigation";
 const VARIANTS = {
   dark: "bg-ink text-white hover:bg-berry",
   light: "bg-white text-ink hover:bg-ink hover:text-white",
+  outline: "border border-ink text-ink hover:bg-ink hover:text-white",
   mist: "bg-mist text-ink hover:bg-ink hover:text-white",
 } as const;
 
