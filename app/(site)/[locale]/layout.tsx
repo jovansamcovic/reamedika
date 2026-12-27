@@ -5,7 +5,6 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 
 import "../globals.css";
 import { routing } from "@/src/i18n/routing";
-import { Announcement } from "@/src/4-features/announcement";
 import { Footer } from "@/src/4-features/footer";
 import { Header } from "@/src/4-features/header";
 import { getClinics } from "@/src/5-entities/clinic/api/clinics";
@@ -68,7 +67,6 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
       <body>
         <JsonLd data={clinicJsonLd(locale, await getClinics())} />
         <NextIntlClientProvider messages={messages}>
-          <Announcement />
           <Header />
           <main id="sadrzaj">{children}</main>
           <Footer />

@@ -38,6 +38,8 @@ Provere: `npm run lint`, `npm run typecheck`, `npm run build`.
 - **Usluge, edukacije, mediji, galerija, utisci, česta pitanja i spisak tekstova** menjaju se u kodu: `src/5-entities/*/model/data.ts`.
 - **Tekstovi sa starog sajta** (članci, opisi većine usluga, celi albumi, biografije) još su tamo i na njih se linkuje. Pre nego što novi sajt preuzme domen, treba ih preseliti, ili stari sajt prebaciti na poddomen i upisati ga u `NEXT_PUBLIC_OLD_SITE_URL` (biografije se menjaju u adminu).
 - **Pitanja i utisci** se šalju kroz WhatsApp; sajt ih ne čuva.
+- Fotografije poznatih: fajl u `public/photos/poznati`, pa `photo` u `src/5-entities/testimonial/model/data.ts`. Dok je nema, stoji silueta.
+- Poruke u crnoj traci su u `messages/sr.json`, `Ticker.messages`.
 - Portret lekara je polje *Portret* u adminu; dok je prazno, koristi se `public/photos/lekari`.
 - Grupna fotografija lekara na `/o-nama/` su dva sloja istog kadra, `lekari-pozadina.webp` i `lekari-napred.webp` (isečeni lekari), sa naslovom između. Menjaju se zajedno, u kodu.
 - Posle izmene stranice se osvežavaju same (`cms/hooks/revalidate.ts`), bez novog deploy-a.
@@ -88,7 +90,7 @@ app/(site)       rute sajta            app/(payload)   admin i API
 cms/             kolekcije, migracije, početni unos
 messages/        svi tekstovi
 src/2-pages      sastav strana         src/3-widgets   celine strane
-src/4-features   header, footer, traka src/5-entities  procedure, lekari, ordinacije, cene
+src/4-features   header, footer        src/5-entities  procedure, lekari, ordinacije, cene
 src/6-shared     dugmad, ikonice, SEO, konfiguracija
 ```
 

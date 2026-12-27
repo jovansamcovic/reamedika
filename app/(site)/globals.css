@@ -9,10 +9,12 @@
   --color-stone: #e9e8e6;
   --color-butter: #feefc8;
   --color-honey: #f6e1ae;
+  --color-blush: #f3d3dc;
   --color-straw: #ae9c6c;
   --color-berry: #c4205f;
 
   --font-sans: "Archivo", Arial, sans-serif;
+  --font-ticker: "Poppins", "Archivo", Arial, sans-serif;
 
   --breakpoint-sm: 641px;
   --breakpoint-md: 901px;
@@ -203,7 +205,7 @@ dialog:focus {
 
 /* ——— pokret ——— */
 .marquee {
-  animation: marquee 60s linear infinite;
+  animation: marquee 48s linear infinite;
 }
 
 .fade {
