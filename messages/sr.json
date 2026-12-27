@@ -124,7 +124,7 @@
     "selected": "Izabrano",
     "meetDoctors": "Upoznajte lekare",
     "book": "Zakažite pregled",
-    "more": "Cela stranica procedure",
+    "more": "Sve o proceduri",
     "next": "Sledeće: {name}",
     "hint": "Kliknite na tačku na licu",
     "before": "Pre",
@@ -161,7 +161,9 @@
     "homeTitle": "Lekar odlučuje zajedno sa Vama",
     "homeText": "Pre svakog tretmana prvo sledi pregled. Ovo su naši specijalisti.",
     "residents": "Na specijalizaciji:",
-    "all": "Ceo tim"
+    "all": "Ceo tim",
+    "previous": "Prethodni lekari",
+    "next": "Sledeći lekari"
   },
   "Reassurance": {
     "title": "Ništa ne morate",

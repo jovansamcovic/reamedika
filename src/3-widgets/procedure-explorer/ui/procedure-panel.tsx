@@ -1,8 +1,8 @@
 import { useTranslations } from "next-intl";
 import type { Ref } from "react";
 
-import { Link } from "@/src/i18n/navigation";
 import type { Procedure } from "@/src/5-entities/procedure";
+import { Arrow } from "@/src/6-shared/ui/arrow";
 import { ButtonLink } from "@/src/6-shared/ui/button";
 
 import { TABS, type Tab } from "../model/tabs";
@@ -50,14 +50,15 @@ export function ProcedurePanel({ procedure, option, tab, detailsRef, nextName, o
         <TabContent procedure={procedure} tab={tab} option={option} onOption={onOption} />
       </div>
 
-      <div className="mt-[18px] flex flex-wrap items-center gap-x-[22px] gap-y-1.5 short:mt-2.5">
+      <div className="mt-[18px] flex flex-wrap items-center gap-x-3 gap-y-2 short:mt-2.5">
         <ButtonLink href="/zakazivanje" className="max-sm:min-h-[50px] max-sm:w-full">
           {t("book")}
         </ButtonLink>
-        <Link href={`/procedure/${procedure.slug}`} className="ui-link">
+        <ButtonLink href={`/procedure/${procedure.slug}`} variant="outline" className="gap-2.5 max-sm:min-h-[50px] max-sm:w-full">
           {t("more")}
-        </Link>
-        <button type="button" onClick={onNext} className="ui-link">
+          <Arrow />
+        </ButtonLink>
+        <button type="button" onClick={onNext} className="ui-link sm:ml-2">
           {t("next", { name: nextName })}
         </button>
       </div>
