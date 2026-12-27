@@ -4,6 +4,7 @@ import type { PriceGroup } from "./types";
 export const PRICE_GROUPS: PriceGroup[] = [
   {
     title: "Pregledi",
+    note: "Odavde se kreće. Konsultacija za epilaciju je besplatna.",
     items: [
       { label: "Lekarski pregled", price: "3.000" },
       { label: "Specijalistički pregled", price: "6.000" },
@@ -16,6 +17,7 @@ export const PRICE_GROUPS: PriceGroup[] = [
   },
   {
     title: "Botoks",
+    note: "Cena je po regiji. Traje 15 do 20 minuta.",
     items: [
       { label: "Čelo", price: "18.000" },
       { label: "Između obrva", price: "12.000" },
@@ -30,6 +32,7 @@ export const PRICE_GROUPS: PriceGroup[] = [
   },
   {
     title: "Fileri",
+    note: "Količinu određuje lekar, a cena zavisi od nje.",
     items: [
       { label: "Hijaluronski filer 0,5 ml", price: "18.000" },
       { label: "Hijaluronski filer 0,7 ml", price: "25.200" },
@@ -44,6 +47,7 @@ export const PRICE_GROUPS: PriceGroup[] = [
   },
   {
     title: "HydraFacial",
+    note: "Protokoli se razlikuju po broju faza.",
     items: [
       { label: "Shine", price: "15.600" },
       { label: "Deluxe", price: "19.800" },
@@ -55,6 +59,7 @@ export const PRICE_GROUPS: PriceGroup[] = [
   },
   {
     title: "Morpheus 8",
+    note: "Obično se rade tri tretmana, na 4 do 6 nedelja.",
     items: [
       { label: "Lice", price: "42.000" },
       { label: "Donja trećina lica", price: "24.000" },
@@ -69,6 +74,7 @@ export const PRICE_GROUPS: PriceGroup[] = [
   },
   {
     title: "Zatezanje kože",
+    note: "Gde stoji raspon, tačan iznos kaže lekar na pregledu.",
     items: [
       { label: "Ultherapy Prime, delovi lica", price: "36.000–144.000" },
       { label: "Ultherapy Prime, delovi tela", price: "72.000–216.000" },
@@ -82,6 +88,7 @@ export const PRICE_GROUPS: PriceGroup[] = [
   },
   {
     title: "Epilacija, žene",
+    note: "Cene su po tretmanu.",
     items: [
       { label: "Nausnice", price: "2.000" },
       { label: "Celo lice", price: "5.800" },
@@ -96,6 +103,7 @@ export const PRICE_GROUPS: PriceGroup[] = [
   },
   {
     title: "Oblikovanje tela",
+    note: "Emsculpt Neo ciklus ima četiri tretmana po regiji.",
     items: [
       { label: "Emsculpt Neo, stomak", price: "36.000" },
       { label: "Emsculpt Neo, gluteus", price: "36.000" },
@@ -110,6 +118,7 @@ export const PRICE_GROUPS: PriceGroup[] = [
   },
   {
     title: "Hirurgija",
+    note: "Pre operacije idu specijalistički i preoperativni pregled.",
     items: [
       { label: "Blefaroplastika gornjih kapaka", price: "84.000" },
       { label: "Blefaroplastika donjih kapaka", price: "156.000" },

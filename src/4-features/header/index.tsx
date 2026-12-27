@@ -39,12 +39,12 @@ export function Header() {
           <a href={whatsappHref} target="_blank" rel="noopener" className={`${ITEM} max-md:hidden`}>
             WhatsApp
           </a>
-          <a
-            href={telHref(ORG.phone)}
+          <Link
+            href="/zakazivanje"
             className="ui-up mx-2.5 inline-flex min-h-8 items-center rounded-[4px] border border-ink px-3.5 leading-none no-underline transition-colors hover:bg-ink hover:text-white sm:mr-3.5 sm:ml-5"
           >
             {t("book")}
-          </a>
+          </Link>
           <a href={telHref(ORG.phone)} aria-label={t("call")} className="flex h-full w-[50px] items-center max-sm:hidden justify-center border-l border-line hover:bg-mist">
             <Icon name="telefon" size={22} strokeWidth={2.2} />
           </a>

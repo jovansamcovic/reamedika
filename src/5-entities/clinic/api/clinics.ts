@@ -15,12 +15,13 @@ export const getClinics = cache(async (): Promise<Clinic[]> => {
   const { default: config } = await import("@payload-config");
   const payload = await getPayload({ config });
   const { docs } = await payload.find({ collection: "clinics", sort: ["order", "id"], pagination: false });
-  return docs.map(({ name, city, country, address, hours, phone, coordinates }) => ({
+  return docs.map(({ name, city, country, address, hours, surgery, phone, coordinates }) => ({
     name,
     city,
     country,
     address,
     hours,
+    surgery,
     phone,
     position: parseCoordinates(coordinates),
   }));

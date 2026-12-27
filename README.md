@@ -39,6 +39,10 @@ Provere: `npm run lint`, `npm run typecheck`, `npm run build`.
 - **Tekstovi sa starog sajta** (članci, opisi većine usluga, celi albumi, biografije) još su tamo i na njih se linkuje. Pre nego što novi sajt preuzme domen, treba ih preseliti, ili stari sajt prebaciti na poddomen i upisati ga u `NEXT_PUBLIC_OLD_SITE_URL` (biografije se menjaju u adminu).
 - **Pitanja i utisci** se šalju kroz WhatsApp; sajt ih ne čuva.
 - Fotografije poznatih: fajl u `public/photos/poznati`, pa `photo` u `src/5-entities/testimonial/model/data.ts`. Dok je nema, stoji silueta.
+- Na početnu izlaze samo utisci koji imaju `theme` (stav u dve-tri reči). Tvrdnje o podmlađivanju tu namerno ne stoje.
+- **Kome ne odgovara**, **Posle tretmana** i **Zovite odmah** su polja procedure u adminu. Upisuje ih lekar; prazno polje se na stranici ne prikazuje.
+- *Vrsta* procedure određuje ko se prikazuje na njenoj stranici. *Hirurgija* ima stranicu, ali nije u izboru na početnoj.
+- Zakazivanje čita radno vreme ordinacije iz teksta oblika `Pon–pet 9–21 h, sub 9–15 h`. Kad je tekst drugačiji, svi termini ostaju slobodni.
 - Poruke u crnoj traci su u `messages/sr.json`, `Ticker.messages`.
 - Portret lekara je polje *Portret* u adminu; dok je prazno, koristi se `public/photos/lekari`.
 - Grupna fotografija lekara na `/o-nama/` su dva sloja istog kadra, `lekari-pozadina.webp` i `lekari-napred.webp` (isečeni lekari), sa naslovom između. Menjaju se zajedno, u kodu.
@@ -71,17 +75,18 @@ Provere: `npm run lint`, `npm run typecheck`, `npm run build`.
 
 | Ruta | Sadržaj |
 | --- | --- |
-| `/` | Izbor procedure; za izabranu sve u jednom ekranu na klik: cene, trajanje, kako se radi, ko radi, rezultat, pitanja. Zatim grupe usluga, utisci poznatih, česta pitanja, blog, pitanje lekaru i ordinacije sa mapom. |
+| `/` | Izbor procedure; za izabranu sve u jednom ekranu na klik: cene, kako se radi, ko radi, kome ne odgovara, rezultat, pitanja. Zatim lekari po imenu, utisci, grupe usluga, česta pitanja, blog, pitanje lekaru i ordinacije sa mapom. |
 | `/usluge/` | Sve usluge po grupama, sa pretragom |
 | `/o-nama/` | Priča klinike i stručni tim sa portretima |
 | `/edukacije/` | Šest kurseva za lekare i stomatologe |
 | `/mediji/`, `/galerija/`, `/vasi-utisci/`, `/blog/` | Gostovanja, prostor i događaji, utisci, spisak tekstova |
 | `/kontakt/` | Ordinacije sa mapom i pitanje lekaru |
 | `/procedure/[slug]/` | Sve o jednoj proceduri, otvoreno: za čitanje, deljenje i pretraživače |
-| `/cenovnik/` | Cenovnik po kategorijama, sa pretragom koja radi i bez kvačica |
+| `/zakazivanje/` | Šta, gde i kada, pa cena pregleda, tok i priprema. Hirurgija ide preko telefona, ostalo preko WhatsApp-a. `?za=hirurgija` otvara izabranu hirurgiju. |
+| `/cenovnik/` | Cenovnik po grupama koje se otvaraju na klik, sa pretragom koja radi i bez kvačica |
 | `/admin` | Payload admin |
 
-Stare adrese `/usluge/...` za sedam procedura trajno vode na nove (`next.config.ts`).
+Stare adrese `/usluge/...` za osam procedura trajno vode na nove (`next.config.ts`).
 
 ## Struktura
 
@@ -100,7 +105,10 @@ Sloj uvozi samo iz slojeva ispod sebe.
 
 Sadržaj je preuzet sa reamedika.rs 25. 12. 2026. Klinika treba da potvrdi:
 
-- **Ko izvodi koju proceduru** (`performedBy`, `performedText`): na starom sajtu ne piše, pa je ovo pretpostavka.
+- **Ko izvodi koju proceduru** (`performedBy`, `performedText`, `kind`): na starom sajtu piše samo za botoks (lekari specijalisti) i kapke (hirurg). Ostalo je pretpostavka.
+- **„Zovite odmah“** kod botoksa i kapaka i stavka o lekovima protiv zgrušavanja: nisu sa starog sajta, lekar treba da ih odobri.
+- **Kontraindikacije** za HydraFacial, Morpheus 8, Ultherapy i Emsculpt Neo: na starom sajtu ih nema, upisuje ih lekar.
+- **Hirurgija po ordinacijama**: pregled i operacije na Voždovcu, razgovor u TC Galerija i u Novom Sadu. Za Podgoricu ne piše.
 - **Cene**: cenovnik je izvod, ne ceo.
 - **Emsculpt**: ciklus od 4 tretmana u opisu, a paket od 6 u cenovniku.
 - **Laserska epilacija**: kada se obrijati pre tretmana, na starom sajtu nije isto na svim mestima.

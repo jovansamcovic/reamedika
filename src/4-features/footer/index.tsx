@@ -2,8 +2,8 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 
 import { Link } from "@/src/i18n/navigation";
-import { AUTHOR, NAV, ORG, telHref } from "@/src/6-shared/config";
-import { buttonClass } from "@/src/6-shared/ui/button";
+import { AUTHOR, NAV, ORG } from "@/src/6-shared/config";
+import { ButtonLink } from "@/src/6-shared/ui/button";
 
 const LINK = "inline-flex min-h-11 items-center no-underline underline-offset-[5px] hover:underline";
 
@@ -23,7 +23,9 @@ export function Footer() {
           ))}
         </nav>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
-          <a href={telHref(ORG.phone)} className={buttonClass("light", "hover:!bg-berry")}>{t("book")}</a>
+          <ButtonLink href="/zakazivanje" variant="light" className="hover:!bg-berry">
+            {t("book")}
+          </ButtonLink>
           <a href={ORG.instagram} target="_blank" rel="noopener" className={LINK}>Instagram</a>
           <a href={ORG.facebook} target="_blank" rel="noopener" className={LINK}>Facebook</a>
         </div>

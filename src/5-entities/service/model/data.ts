@@ -63,7 +63,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
     text: "Nos, kapci, uši i zatezanje.",
     items: [
       { name: "Operacija nosa", note: "Rinoplastika", slug: "operacija-nosa" },
-      { name: "Operacija kapaka", note: "Blefaroplastika", slug: "blefaroplastika" },
+      { name: "Operacija kapaka", note: "Blefaroplastika", slug: "blefaroplastika", procedure: "operacija-kapaka" },
       { name: "Operacija ušiju", note: "Korekcija klempavih ušiju", slug: "operacija-usiju" },
       { name: "Lifting lica", note: "Hirurško zatezanje lica", slug: "lifting-lica" },
       { name: "Lifting vrata", note: "Hirurško zatezanje vrata", slug: "lifting-vrata" },

@@ -162,10 +162,15 @@ export interface Procedure {
     | 'usne'
     | 'fokus'
     | 'dlaka'
+    | 'oko'
     | 'odmor'
     | 'sjaj'
     | 'krug'
     | 'telefon';
+  /**
+   * Hirurgija ima svoju stranicu, ali nije u izboru na početnoj.
+   */
+  kind: 'doctor' | 'team' | 'surgery';
   /**
    * Jedna ili dve rečenice. Ide i u opis za Google.
    */
@@ -220,6 +225,7 @@ export interface Procedure {
           | 'usne'
           | 'fokus'
           | 'dlaka'
+          | 'oko'
           | 'odmor'
           | 'sjaj'
           | 'krug'
@@ -251,6 +257,7 @@ export interface Procedure {
           | 'usne'
           | 'fokus'
           | 'dlaka'
+          | 'oko'
           | 'odmor'
           | 'sjaj'
           | 'krug'
@@ -267,6 +274,41 @@ export interface Procedure {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Kome je namenjeno, npr. Stežete vilicu ili škripite zubima u snu.
+   */
+  suitable?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Kontraindikacije, npr. Trudni ste ili dojite. Kod hirurgije: šta lekar mora da zna pre pregleda. Upisuje lekar.
+   */
+  unsuitable?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Šta se sme i kada. Ako je prazno, na stranici stoji Kada se vidi rezultat.
+   */
+  aftercare?:
+    | {
+        /**
+         * Kratko, npr. 4 sata
+         */
+        when: string;
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Kada odmah tražiti pomoć. Svaki red je zaseban pasus, a brojevi ordinacija se dodaju sami. Upisuje lekar.
+   */
+  emergency?: string | null;
   faq?:
     | {
         question: string;
@@ -338,6 +380,10 @@ export interface Media {
 export interface PriceGroup {
   id: number;
   title: string;
+  /**
+   * Rečenica uz cene, npr. Cena je po regiji.
+   */
+  note?: string | null;
   items: {
     label: string;
     price: string;
@@ -386,7 +432,14 @@ export interface Clinic {
   city: string;
   country: 'RS' | 'ME';
   address: string;
+  /**
+   * npr. Pon–pet 9–21 h, sub 9–15 h. Tako sajt zna koje dane da ponudi za zakazivanje.
+   */
   hours: string;
+  /**
+   * Šta posetilac vidi kada zakazuje hirurgiju.
+   */
+  surgery: 'full' | 'talk' | 'ask';
   /**
    * Sa pozivnim brojem, npr. +381 64 4455 600
    */
@@ -528,6 +581,7 @@ export interface ProceduresSelect<T extends boolean = true> {
   shortName?: T;
   concern?: T;
   icon?: T;
+  kind?: T;
   lead?: T;
   duration?: T;
   performedBy?: T;
@@ -564,6 +618,26 @@ export interface ProceduresSelect<T extends boolean = true> {
         text?: T;
         id?: T;
       };
+  suitable?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  unsuitable?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  aftercare?:
+    | T
+    | {
+        when?: T;
+        text?: T;
+        id?: T;
+      };
+  emergency?: T;
   faq?:
     | T
     | {
@@ -586,6 +660,7 @@ export interface ProceduresSelect<T extends boolean = true> {
  */
 export interface PriceGroupsSelect<T extends boolean = true> {
   title?: T;
+  note?: T;
   items?:
     | T
     | {
@@ -620,6 +695,7 @@ export interface ClinicsSelect<T extends boolean = true> {
   country?: T;
   address?: T;
   hours?: T;
+  surgery?: T;
   phone?: T;
   coordinates?: T;
   order?: T;

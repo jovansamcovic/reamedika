@@ -23,7 +23,8 @@ const isEmpty = async (collection: Slug) => (await payload.count({ collection })
 
 if (await isEmpty("procedures")) {
   for (const [index, item] of PROCEDURES.entries()) {
-    const data = { ...item, order: order(index), _status: "published" } as Omit<Procedure, "id" | "createdAt" | "updatedAt">;
+    const lines = (list: string[]) => list.map((text) => ({ text }));
+    const data = { ...item, suitable: lines(item.suitable), unsuitable: lines(item.unsuitable), order: order(index), _status: "published" } as Omit<Procedure, "id" | "createdAt" | "updatedAt">;
     await payload.create({ collection: "procedures", data, context });
   }
 }

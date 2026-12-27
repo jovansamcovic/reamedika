@@ -1,119 +1,94 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 
-import { Link } from "@/src/i18n/navigation";
-import type { Procedure } from "@/src/5-entities/procedure";
+import type { Clinic } from "@/src/5-entities/clinic";
+import type { Doctor } from "@/src/5-entities/doctor";
+import { isSurgery, type Procedure } from "@/src/5-entities/procedure";
+import { ButtonLink } from "@/src/6-shared/ui/button";
 import { Icon } from "@/src/6-shared/ui/icon";
 
-const TITLE = "ui-title text-[clamp(24px,2.3vw,34px)]";
-const CELL = "border-line px-4 py-10 sm:px-[clamp(18px,4.2vw,60px)]";
+import { Aftercare, Emergency } from "./ui/aftercare";
+import { Performers } from "./ui/performers";
+import { Suitability } from "./ui/suitability";
+
+const TITLE = "ui-title text-[clamp(34px,4.6vw,68px)] !leading-[0.98]";
+const SECTION = "px-4 py-11 md:px-10 md:py-[clamp(48px,6vw,88px)]";
+
+type Props = { procedure: Procedure; doctors: Doctor[]; clinics: Clinic[]; /** Cena specijalističkog pregleda iz cenovnika. */ examPrice?: string };
 
 /** Sve o proceduri otvoreno na jednoj strani: za čitanje, štampu i pretraživače. */
-export function ProcedureDetails({ procedure }: { procedure: Procedure }) {
+export function ProcedureDetails({ procedure, doctors, clinics, examPrice }: Props) {
   const t = useTranslations("Procedure");
   const ui = useTranslations("Explorer");
-  const { photo, before, after } = procedure;
+  const { before, after, steps, faq } = procedure;
 
   return (
     <>
-      <section aria-labelledby="koraci" className={`${CELL} border-b`}>
-        <h2 id="koraci" className={TITLE}>
-          {t("steps")}
-        </h2>
-        <ol className="mt-7 grid gap-x-8 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
-          {procedure.steps.map((step, index) => (
-            <li key={step.title}>
-              <Icon name={step.icon} size={44} strokeWidth={1.4} />
-              <h3 className="mt-3 font-semibold">
-                {index + 1}. {step.title}
-              </h3>
-              <p className="mt-1 text-ash">{step.text}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
+      <Suitability procedure={procedure} />
 
-      <div className="grid border-b border-line sm:grid-cols-2">
-        <section aria-labelledby="trajanje" className={`${CELL} border-b sm:border-r sm:border-b-0`}>
-          <h2 id="trajanje" className={TITLE}>
-            {t("facts")}
+      {steps.length > 0 && (
+        <section aria-labelledby="koraci" className={SECTION}>
+          <h2 id="koraci" className={TITLE}>
+            {t("steps")}
           </h2>
-          <dl className="mt-5">
-            {procedure.facts.map((fact) => (
-              <div key={fact.label} className="flex justify-between gap-6 border-b border-line py-3">
-                <dt className="text-ash">{fact.label}</dt>
-                <dd className="text-right font-medium">{fact.value}</dd>
-              </div>
+          <ol className="mt-6 grid gap-x-8 gap-y-7 sm:grid-cols-2 md:mt-9 lg:grid-cols-4">
+            {steps.map((step) => (
+              <li key={step.title}>
+                <Icon name={step.icon} size={46} strokeWidth={1.5} />
+                <h3 className="ui-title mt-4 mb-1.5 text-[21px] !tracking-[-0.02em]">{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
             ))}
-          </dl>
+          </ol>
         </section>
-        <section aria-labelledby="rezultat" className={CELL}>
-          <h2 id="rezultat" className={TITLE}>
-            {t("result")}
-          </h2>
-          <dl className="mt-5">
-            {procedure.timeline.map((moment) => (
-              <div key={moment.when} className="border-b border-line py-3">
-                <dt className="font-medium">{moment.when}</dt>
-                <dd className="text-ash">{moment.text}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-      </div>
+      )}
 
       {before && after && (
-        <div className="grid grid-cols-2 gap-px border-b border-line">
+        <div className="grid grid-cols-2 gap-px">
           {[
             { label: ui("before"), photo: before },
             { label: ui("after"), photo: after },
           ].map((item) => (
-            <div key={item.label} className="relative aspect-[4/3] overflow-hidden bg-stone">
-              <span className="ui-tag">{item.label}</span>
+            <div key={item.label} className="relative h-[58vw] max-h-[520px] overflow-hidden bg-stone md:h-[440px]">
+              <span className="ui-tag !right-auto left-0 !px-3 !py-1.5 !text-[15px]">{item.label}</span>
               <Image src={item.photo.url} alt={item.photo.alt || item.label} fill sizes="50vw" className="object-cover" />
             </div>
           ))}
         </div>
       )}
 
-      <div className="grid border-b border-line sm:grid-cols-2">
-        <section aria-labelledby="ko-radi" className="flex flex-col bg-stone">
-          <div className={CELL}>
-            <h2 id="ko-radi" className={TITLE}>
-              {t("team")}
-            </h2>
-            <p className="mt-4 max-w-[36em]">{procedure.performedText}</p>
-            <Link href="/o-nama#tim" className="ui-link mt-2">
-              {ui("meetDoctors")}
-            </Link>
-          </div>
-          {photo && (
-            <div className="relative min-h-[90vw] flex-1 sm:min-h-[420px]">
-              <Image
-                src={photo.url}
-                alt={photo.alt}
-                fill
-                sizes="(min-width: 641px) 50vw, 100vw"
-                className={procedure.photoFit === "cover" ? "object-cover object-top" : "object-contain object-bottom"}
-              />
-            </div>
-          )}
-        </section>
-        <section aria-labelledby="pitanja" className={CELL}>
+      <Aftercare procedure={procedure} />
+      <Emergency text={procedure.emergency} clinics={clinics} />
+      <Performers procedure={procedure} doctors={doctors} />
+
+      <section className="flex flex-wrap items-center justify-between gap-x-12 gap-y-6 bg-butter px-4 py-11 md:px-10 md:py-14">
+        <div>
+          <h2 className="ui-title text-[clamp(30px,3.7vw,54px)]">{t("bookTitle")}</h2>
+          <p className="mt-2.5">{examPrice ? t("bookText", { price: examPrice }) : t("bookTextShort")}</p>
+        </div>
+        <ButtonLink href={isSurgery(procedure) ? "/zakazivanje?za=hirurgija" : "/zakazivanje"} className="max-sm:min-h-[50px] max-sm:w-full">
+          {ui("book")}
+        </ButtonLink>
+      </section>
+
+      {faq.length > 0 && (
+        <section aria-labelledby="pitanja" className={`${SECTION} grid gap-x-6 gap-y-5 md:grid-cols-[38%_minmax(0,1fr)]`}>
           <h2 id="pitanja" className={TITLE}>
             {t("faq")}
           </h2>
-          <dl className="mt-5">
-            {procedure.faq.map((item) => (
-              <div key={item.question} className="border-b border-line py-4">
-                <dt className="font-semibold">{item.question}</dt>
-                <dd className="mt-1 text-ash">{item.answer}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-6 text-[14px] text-ash">{t("disclaimer")}</p>
+          <div>
+            <dl className="border-t border-ink">
+              {faq.map((item) => (
+                <div key={item.question} className="border-b border-ink py-4">
+                  <dt className="text-[19px] font-semibold">{item.question}</dt>
+                  <dd className="mt-1 max-w-[38em] text-[17px]">{item.answer}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-5 text-[15px] text-ash">{t("disclaimer")}</p>
+          </div>
         </section>
-      </div>
+      )}
     </>
   );
 }

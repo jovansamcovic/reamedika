@@ -1,15 +1,16 @@
 import { normalize } from "@/src/6-shared/lib/normalize";
 
-import type { PriceGroup, PriceItem } from "../model/types";
+import type { PriceGroup } from "../model/types";
 
-export type PriceHit = PriceItem & { group: string };
-
-export function searchPrices(groups: PriceGroup[], query: string): PriceHit[] {
+/** Grupe sa stavkama koje odgovaraju pretrazi. Pogodak u nazivu grupe vraća celu grupu. */
+export function searchPrices(groups: PriceGroup[], query: string): PriceGroup[] {
   const needle = normalize(query.trim());
-  if (!needle) return [];
-  return groups.flatMap((group) =>
-    group.items
-      .filter((item) => normalize(`${group.title} ${item.label}`).includes(needle))
-      .map((item) => ({ ...item, group: group.title })),
-  );
+  if (!needle) return groups;
+  return groups
+    .map((group) =>
+      normalize(group.title).includes(needle)
+        ? group
+        : { ...group, items: group.items.filter((item) => normalize(item.label).includes(needle)) },
+    )
+    .filter((group) => group.items.length > 0);
 }

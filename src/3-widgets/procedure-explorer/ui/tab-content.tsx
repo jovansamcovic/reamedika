@@ -33,14 +33,6 @@ export function TabContent({ procedure, tab, option, onOption }: Props) {
   switch (tab) {
     case "prices":
       return <PriceOptions options={procedure.options} selected={option} onSelect={onOption} />;
-    case "facts":
-      return (
-        <div className="grid gap-2 md:grid-cols-2">
-          {procedure.facts.map((fact) => (
-            <InfoCard key={fact.label} icon={fact.icon} title={fact.value} text={fact.label} />
-          ))}
-        </div>
-      );
     case "steps":
       return procedure.steps.map((step, index) => (
         <InfoCard key={step.title} icon={step.icon} title={`${index + 1}. ${step.title}`} text={step.text} />
@@ -52,6 +44,21 @@ export function TabContent({ procedure, tab, option, onOption }: Props) {
           <Link href="/o-nama#tim" className="ui-link">
             {t("meetDoctors")}
           </Link>
+        </>
+      );
+    case "unsuitable":
+      return (
+        <>
+          {procedure.unsuitable.length > 0 && (
+            <ul className="border-t border-ink">
+              {procedure.unsuitable.map((text) => (
+                <li key={text} className="border-b border-ink py-[13px] text-[18px] leading-[1.3]">
+                  {text}
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="mt-0.5 text-[15px]">{t("unsuitableNote")}</p>
         </>
       );
     case "result":

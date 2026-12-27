@@ -40,6 +40,19 @@ export const Procedures: CollectionConfig = {
         iconField,
       ],
     },
+    {
+      name: "kind",
+      label: "Vrsta",
+      type: "select",
+      required: true,
+      defaultValue: "team",
+      options: [
+        { label: "Radi lekar", value: "doctor" },
+        { label: "Radi tim poliklinike", value: "team" },
+        { label: "Hirurgija", value: "surgery" },
+      ],
+      admin: { description: "Hirurgija ima svoju stranicu, ali nije u izboru na početnoj." },
+    },
     { name: "lead", label: "Ukratko", type: "textarea", required: true, maxLength: 200, admin: { description: "Jedna ili dve rečenice. Ide i u opis za Google." } },
     {
       type: "row",
@@ -116,6 +129,39 @@ export const Procedures: CollectionConfig = {
         },
       ],
     },
+    {
+      name: "suitable",
+      label: "Dolazite ako",
+      labels: { singular: "Stavka", plural: "Stavke" },
+      type: "array",
+      admin: { description: "Kome je namenjeno, npr. Stežete vilicu ili škripite zubima u snu." },
+      fields: [{ name: "text", label: "Tekst", type: "text", required: true }],
+    },
+    {
+      name: "unsuitable",
+      label: "Kome ne odgovara",
+      labels: { singular: "Stavka", plural: "Stavke" },
+      type: "array",
+      admin: { description: "Kontraindikacije, npr. Trudni ste ili dojite. Kod hirurgije: šta lekar mora da zna pre pregleda. Upisuje lekar." },
+      fields: [{ name: "text", label: "Tekst", type: "text", required: true }],
+    },
+    {
+      name: "aftercare",
+      label: "Posle tretmana",
+      labels: { singular: "Rok", plural: "Rokovi" },
+      type: "array",
+      admin: { description: "Šta se sme i kada. Ako je prazno, na stranici stoji Kada se vidi rezultat." },
+      fields: [
+        {
+          type: "row",
+          fields: [
+            { name: "when", label: "Rok", type: "text", required: true, admin: { width: "35%", description: "Kratko, npr. 4 sata" } },
+            { name: "text", label: "Uputstvo", type: "text", required: true, admin: { width: "65%" } },
+          ],
+        },
+      ],
+    },
+    { name: "emergency", label: "Zovite odmah", type: "textarea", admin: { description: "Kada odmah tražiti pomoć. Svaki red je zaseban pasus, a brojevi ordinacija se dodaju sami. Upisuje lekar." } },
     {
       name: "faq",
       label: "Česta pitanja",
