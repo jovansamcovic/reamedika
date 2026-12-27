@@ -3,12 +3,12 @@ import { useTranslations } from "next-intl";
 
 import { buttonClass } from "@/src/6-shared/ui/button";
 
-/** Visina ostavlja mesto za traku sa procedurama, da se izbor vidi čim se sajt otvori. */
+/** Visina ostavlja mesto za traku sa porukama i izbor procedura, da se izbor vidi čim se sajt otvori. */
 export function Hero() {
   const t = useTranslations("Hero");
 
   return (
-    <section className="relative grid h-[min(138vw,calc(100vh-192px))] min-h-[420px] grid-cols-2 overflow-hidden bg-ink sm:h-[calc(100vh-192px)] sm:max-h-[900px] sm:min-h-[400px]">
+    <section className="relative grid h-[min(138vw,calc(100vh-210px))] min-h-[420px] grid-cols-2 overflow-hidden bg-ink sm:h-[calc(100vh-210px)] sm:max-h-[900px] sm:min-h-[400px]">
       <div className="relative">
         <Image
           src="/photos/naslovna-lice.webp"

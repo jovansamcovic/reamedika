@@ -7,6 +7,7 @@ import { ProcedureExplorer } from "@/src/3-widgets/procedure-explorer";
 import { Reassurance } from "@/src/3-widgets/reassurance";
 import { ServicesHome } from "@/src/3-widgets/services/home";
 import { TestimonialsHome } from "@/src/3-widgets/testimonials/home";
+import { Ticker } from "@/src/3-widgets/ticker";
 import { getClinics } from "@/src/5-entities/clinic/api/clinics";
 import { FAQ_GROUPS } from "@/src/5-entities/faq";
 import { getPriceGroups } from "@/src/5-entities/price/api/prices";
@@ -21,6 +22,7 @@ export async function HomePage() {
     <>
       <JsonLd data={faqJsonLd(FAQ_GROUPS.flatMap((group) => group.items))} />
       <Hero />
+      <Ticker />
       <ProcedureExplorer procedures={procedures} />
       <ServicesHome />
       <Reassurance prices={prices} />

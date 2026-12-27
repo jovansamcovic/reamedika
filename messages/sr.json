@@ -64,9 +64,19 @@
     "from": "od {price} RSD",
     "home": "Početna"
   },
-  "Announcement": {
-    "first": "Savršene ste takve kakve jeste.",
-    "second": "A ako poželite još mic, tu smo."
+  "Ticker": {
+    "messages": [
+      "Samo mic",
+      "Ništa ne morate",
+      "Lepe ste i bez nas",
+      "Mimika ostaje Vaša",
+      "Prvo razgovor, pa sve ostalo",
+      "Nekad je dovoljno ništa",
+      "I dalje ćete ličiti na sebe",
+      "Vaše lice nije greška",
+      "Smejte se slobodno",
+      "Ako poželite, tu smo"
+    ]
   },
   "Header": {
     "skip": "Preskoči na sadržaj",
